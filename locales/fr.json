@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Sözden İşe",
+    "NSMicrophoneUsageDescription": "Le micro enregistre tes réunions et notes vocales. Les enregistrements restent sur ton iPhone.",
+    "NSSpeechRecognitionUsageDescription": "La parole est transcrite sur ton iPhone pour trouver les tâches. Rien n’est envoyé.",
+    "NSCalendarsUsageDescription": "Les tâches choisies sont ajoutées à ton calendrier.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Les tâches choisies sont ajoutées à ton calendrier. L’app ne voit pas tes autres événements.",
+    "NSRemindersUsageDescription": "Les tâches choisies sont ajoutées aux Rappels.",
+    "NSRemindersFullAccessUsageDescription": "Les tâches choisies sont ajoutées aux Rappels."
+  }
+}

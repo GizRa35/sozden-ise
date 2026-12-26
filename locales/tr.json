@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Sözden İşe",
+    "NSMicrophoneUsageDescription": "Mikrofon, toplantılarını ve sesli notlarını kaydeder. Kayıtlar telefonunda kalır.",
+    "NSSpeechRecognitionUsageDescription": "Konuşma, içindeki görevleri bulmak için telefonunda yazıya dökülür. Hiçbir yere gönderilmez.",
+    "NSCalendarsUsageDescription": "Seçtiğin görevler takvimine eklenir.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Seçtiğin görevler takvimine eklenir. Uygulama diğer etkinliklerini göremez.",
+    "NSRemindersUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir.",
+    "NSRemindersFullAccessUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Sözden İşe",
+    "NSMicrophoneUsageDescription": "El micrófono graba reuniones y notas de voz. Las grabaciones se quedan en el teléfono.",
+    "NSSpeechRecognitionUsageDescription": "La voz se convierte en texto en tu teléfono para encontrar las tareas. No se envía a ningún sitio.",
+    "NSCalendarsUsageDescription": "Las tareas que elijas se añaden a tu calendario.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Las tareas que elijas se añaden a tu calendario. La app no ve tus otros eventos.",
+    "NSRemindersUsageDescription": "Las tareas que elijas se añaden a Recordatorios.",
+    "NSRemindersFullAccessUsageDescription": "Las tareas que elijas se añaden a Recordatorios."
+  }
+}

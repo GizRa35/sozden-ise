@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Sözden İşe",
+    "NSMicrophoneUsageDescription": "The microphone records your meetings and voice notes. Recordings stay on your phone.",
+    "NSSpeechRecognitionUsageDescription": "Speech is turned into text on your phone to find the tasks in it. It is not sent anywhere.",
+    "NSCalendarsUsageDescription": "Tasks you choose are added to your calendar.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Tasks you choose are added to your calendar. The app cannot see your other events.",
+    "NSRemindersUsageDescription": "Tasks you choose are added to your Reminders.",
+    "NSRemindersFullAccessUsageDescription": "Tasks you choose are added to your Reminders."
+  }
+}

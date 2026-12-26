@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Sözden İşe",
+    "NSMicrophoneUsageDescription": "Das Mikrofon nimmt Besprechungen und Sprachnotizen auf. Aufnahmen bleiben auf dem iPhone.",
+    "NSSpeechRecognitionUsageDescription": "Gesprochenes wird auf dem iPhone in Text umgewandelt, um Aufgaben zu finden. Es wird nichts gesendet.",
+    "NSCalendarsUsageDescription": "Ausgewählte Aufgaben kommen in deinen Kalender.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Ausgewählte Aufgaben kommen in deinen Kalender. Andere Termine sieht die App nicht.",
+    "NSRemindersUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen.",
+    "NSRemindersFullAccessUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen."
+  }
+}
