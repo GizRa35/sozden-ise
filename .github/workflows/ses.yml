@@ -11,14 +11,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Deneme
+        timeout-minutes: 11
+        run: |
           cd test/ses
+          L=../../ses.log; t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          { sw_vers; date; } > $L
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)"
-          say -v '?' | grep -E "tr_TR|en_US" | head -5
-          say -v Yelda -o tr.aiff "Ayşe cumaya kadar sunumu hazırlasın. Mehmet yarın saat üçte müşteriyi arayacak. Ben bütçeyi güncelleyeceğim."
-          say -v Samantha -o en.aiff "Sarah needs to prepare the slides by Friday. Tom will call the client tomorrow at three."
-          for l in tr en; do afconvert -f m4af -d aac@24000 -c 1 -b 48000 $l.aiff $l.m4a; done; ls -la
-          { swiftc -parse-as-library -version; swiftc main.swift -o deneme && (./deneme & P=$!; (sleep 420; kill $P 2>/dev/null) & wait $P); } 2>&1 | tee ../../ses.log
+          t 20 say -v Yelda -o tr.aiff "Ayşe cumaya kadar sunumu hazırlasın. Mehmet yarın saat üçte müşteriyi arayacak. Ben bütçeyi güncelleyeceğim." >> $L 2>&1 || echo "Yelda yok" >> $L
+          t 20 say -v Samantha -o en.aiff "Sarah needs to prepare the slides by Friday. Tom will call the client tomorrow at three." >> $L 2>&1 || echo "Samantha yok" >> $L
+          for l in tr en; do t 20 afconvert -f m4af -d aac@24000 -c 1 -b 48000 $l.aiff $l.m4a >> $L 2>&1 || true; done; ls -la >> $L
+          t 150 swiftc main.swift -o deneme >> $L 2>&1 || true; date >> $L
+          t 300 ./deneme >> $L 2>&1 || echo "çıkış $?" >> $L
+          date >> $L
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash scripts/sonuc-gonder.sh ses "${{ job.status }}"
