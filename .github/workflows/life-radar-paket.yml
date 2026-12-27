@@ -89,19 +89,23 @@ jobs:
             --build-number=$BUILD_NUM \
             --dart-define=API_BASE=$API_BASE
 
-      - name: Arşivle (otomatik imzalama, ASC anahtarıyla)
+      # Hesaptaki geliştirme sertifikası sınırı dolu; sertifika silmemek için geçici imzayla
+      # arşivlenir, asıl App Store imzası dışa aktarırken atılır (ios-paket.yml'deki yöntem).
+      - name: Arşivle (geçici imza)
         run: |
           xcodebuild -workspace lr/ios/Runner.xcworkspace \
             -scheme Runner \
             -configuration Release \
+            -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$EXPO_ASC_API_KEY_PATH" \
-            -authenticationKeyID "$EXPO_ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER= \
             DEVELOPMENT_TEAM=$TEAM_ID \
-            archive
+            archive > archive.log 2>&1 || { grep -E "error:" archive.log | sort -u | head -30; tail -30 archive.log; exit 1; }
+          A="$RUNNER_TEMP/Runner.xcarchive/Products/Applications/Runner.app"
+          izin() { codesign -d --entitlements - --xml "$1" 2>/dev/null | plutil -convert xml1 -o - -; }
+          izin "$A" | grep -q aps-environment
+          izin "$A" | grep -q group.com.liferadar.lifeRadar
+          izin "$A/PlugIns/RiskWidget.appex" | grep -q group.com.liferadar.lifeRadar
 
       - name: ExportOptions.plist oluştur
         run: |
@@ -129,6 +133,14 @@ jobs:
             -authenticationKeyPath "$EXPO_ASC_API_KEY_PATH" \
             -authenticationKeyID "$EXPO_ASC_KEY_ID" \
             -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID"
+
+      - name: İmzayı denetle
+        run: |
+          ditto -x -k "$(ls "$RUNNER_TEMP"/ipa/*.ipa)" "$RUNNER_TEMP/denetim"
+          A="$RUNNER_TEMP/denetim/Payload/Runner.app"
+          codesign -dvv "$A" 2>&1 | grep Authority | head -1
+          codesign -d --entitlements - --xml "$A" 2>/dev/null | plutil -convert xml1 -o - - | tee izin.txt
+          grep -q aps-environment izin.txt && grep -q group.com.liferadar.lifeRadar izin.txt && grep -q applesignin izin.txt
 
       - name: TestFlight'a yükle
         id: yukle
