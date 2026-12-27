@@ -1,0 +1,33 @@
+Yapı 10: VALID
+İçerik hakları beyanı: üçüncü taraf içerik yok ✅
+Sürüm 1.0.0 zaten var (durum: WAITING_FOR_REVIEW)
+Önceki gönderim geri çekildi (yeni yapı eklenecek).
+Sürüm durumu: DEVELOPER_REJECTED
+Yenilikler metni yazılmadı (ilk sürümde gerekmez): Error: PATCH /appStoreVersionLocalizations/cd8fa7b1-451b-4c3f-aa2c-fd602bfc54c7 -> 409: {
+  "errors" : [ {
+    "id" : "1
+Yenilikler metni yazılmadı (ilk sürümde gerekmez): Error: PATCH /appStoreVersionLocalizations/47d9086b-34df-4b43-a9d7-790c9ecbc1b9 -> 409: {
+  "errors" : [ {
+    "id" : "b
+Yenilikler metni yazılmadı (ilk sürümde gerekmez): Error: PATCH /appStoreVersionLocalizations/5f2aa97f-a93e-462c-8a70-1e6d5372115a -> 409: {
+  "errors" : [ {
+    "id" : "c
+Yenilikler metni yazılmadı (ilk sürümde gerekmez): Error: PATCH /appStoreVersionLocalizations/ab2bd172-4837-4a6a-bfe8-0af932c85ca5 -> 409: {
+  "errors" : [ {
+    "id" : "e
+Yenilikler metni yazılmadı (ilk sürümde gerekmez): Error: PATCH /appStoreVersionLocalizations/69ca89c2-2941-4a39-a3f8-81894f1b2a54 -> 409: {
+  "errors" : [ {
+    "id" : "2
+Yapı 10 sürüme bağlandı ✅
+Abonelik grubu: DEVELOPER_REJECTED
+sozdenise_aylik: DEVELOPER_REJECTED
+sozdenise_yillik: DEVELOPER_REJECTED
+sozdenise_omur: DEVELOPER_REJECTED
+Gönderime eklendi: Uygulama sürümü ✅
+Gönderime eklendi: Abonelik grubu ✅
+Gönderime eklendi: sozdenise_aylik ✅
+Gönderime eklendi: sozdenise_yillik ✅
+Gönderime eklendi: sozdenise_omur ✅
+Gönderim durumu: WAITING_FOR_REVIEW
+Sürüm durumu: WAITING_FOR_REVIEW
+Sürüm 1.0.0 Apple incelemesine gönderildi ✅
