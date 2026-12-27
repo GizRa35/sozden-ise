@@ -1,0 +1,47 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Sun Dec 27 12:32:16 UTC 2026
+total 1328
+drwxr-xr-x  7 runner  staff     224 Dec 27 12:32 .
+drwxr-xr-x  4 runner  staff     128 Dec 27 12:32 ..
+-rw-r--r--  1 runner  staff  226430 Dec 27 12:32 en.aiff
+-rw-r--r--  1 runner  staff   35140 Dec 27 12:32 en.m4a
+-rw-r--r--  1 runner  staff    3442 Dec 27 12:32 main.swift
+-rw-r--r--  1 runner  staff  353706 Dec 27 12:32 tr.aiff
+-rw-r--r--  1 runner  staff   52006 Dec 27 12:32 tr.m4a
+Sun Dec 27 12:32:33 UTC 2026
+OS Version 26.7.3 (Build 25G342)
+SpeechTranscriber.isAvailable false
+ST diller []
+DT diller ["ar_SA", "de_DE", "en_AU", "en_CA", "en_GB", "en_IN", "en_US", "es_ES", "es_MX", "es_US", "fr_FR", "it_IT", "ja_JP", "ko_KR", "pt_BR", "ru_RU", "tr_TR", "yue_CN", "zh_CN", "zh_HK"]
+2026-12-27 12:32:33.969 deneme[1304:7407] No Assistant asset for language tr-TR
+tr-TR ST tr_TR DT tr_TR eski cihaz içi false
+en-US ST en_US DT en_US eski cihaz içi true
+2026-12-27 12:32:33.993 deneme[1304:7408] No Assistant asset for language de-DE
+de-DE ST de_DE DT de_DE eski cihaz içi false
+2026-12-27 12:32:34.010 deneme[1304:7410] No Assistant asset for language es-ES
+es-ES ST es_ES DT es_ES eski cihaz içi false
+2026-12-27 12:32:34.019 deneme[1304:7408] No Assistant asset for language fr-FR
+fr-FR ST fr_FR DT fr_FR eski cihaz içi false
+tr-TR dosya durum supported
+indiriliyor
+indi
+dosya biçimi <AVAudioFormat 0xa990743c0:  1 ch,  24000 Hz, Float32> uygun Optional(<AVAudioFormat 0xa99074550:  1 ch,  16000 Hz, Int16>)
+SONUÇ tr-TR dosya Ayşe Cuma'ya kadar sunumu hazırlasın Mehmet yarın saat 3:00'te müşteriyi arayacak ben bütçeyi güncelleyeceğim
+tr-TR donustur durum installed
+indiriliyor
+indi
+dosya biçimi <AVAudioFormat 0xa99074640:  1 ch,  24000 Hz, Float32> uygun Optional(<AVAudioFormat 0xa99074870:  1 ch,  16000 Hz, Int16>)
+HATA tr-TR donustur Foundation._GenericObjCError.nilError
+en-US dosya durum supported
+indiriliyor
+indi
+dosya biçimi <AVAudioFormat 0xa99074730:  1 ch,  24000 Hz, Float32> uygun Optional(<AVAudioFormat 0xa99074500:  1 ch,  16000 Hz, Int16>)
+SONUÇ en-US dosya Sarah needs to prepare the slides by Friday. Tom will call the client tomorrow at three.
+en-US donustur durum installed
+indiriliyor
+indi
+dosya biçimi <AVAudioFormat 0xa99074640:  1 ch,  24000 Hz, Float32> uygun Optional(<AVAudioFormat 0xa990746e0:  1 ch,  16000 Hz, Int16>)
+HATA en-US donustur Foundation._GenericObjCError.nilError
+Sun Dec 27 12:32:55 UTC 2026
