@@ -135,7 +135,7 @@ if (!SUBMIT) {
 
 // 5) Sürüm + abonelik grubu + abonelikler + ömür boyu ürün TEK gönderimde gider. Biri bile eksikse GÖNDERİLMEZ.
 const taslak = (list, ad) => {
-  const v = list.data.find((x) => ['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW'].includes(x.attributes.state));
+  const v = list.data.find((x) => ['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED'].includes(x.attributes.state));
   console.log(`${ad}: ${list.data.map((x) => x.attributes.state).join(', ') || 'sürüm yok'}`);
   if (!v) throw new Error(`${ad} için gönderilecek taslak yok`);
   return v.id;
