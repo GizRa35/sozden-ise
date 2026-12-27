@@ -6,6 +6,7 @@
     "NSCalendarsUsageDescription": "Las tareas que elijas se añaden a tu calendario.",
     "NSCalendarsWriteOnlyAccessUsageDescription": "Las tareas que elijas se añaden a tu calendario. La app no ve tus otros eventos.",
     "NSRemindersUsageDescription": "Las tareas que elijas se añaden a Recordatorios.",
-    "NSRemindersFullAccessUsageDescription": "Las tareas que elijas se añaden a Recordatorios."
+    "NSRemindersFullAccessUsageDescription": "Las tareas que elijas se añaden a Recordatorios.",
+    "NSPhotoLibraryUsageDescription": "Sözden İşe no usa tus fotos. Solo se pide si decides compartir una imagen."
   }
 }

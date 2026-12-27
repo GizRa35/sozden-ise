@@ -6,6 +6,7 @@
     "NSCalendarsUsageDescription": "Ausgewählte Aufgaben kommen in deinen Kalender.",
     "NSCalendarsWriteOnlyAccessUsageDescription": "Ausgewählte Aufgaben kommen in deinen Kalender. Andere Termine sieht die App nicht.",
     "NSRemindersUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen.",
-    "NSRemindersFullAccessUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen."
+    "NSRemindersFullAccessUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen.",
+    "NSPhotoLibraryUsageDescription": "Sözden İşe verwendet deine Fotos nicht. Gefragt wird nur, wenn du selbst ein Bild teilen möchtest."
   }
 }

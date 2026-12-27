@@ -6,6 +6,7 @@
     "NSCalendarsUsageDescription": "Tasks you choose are added to your calendar.",
     "NSCalendarsWriteOnlyAccessUsageDescription": "Tasks you choose are added to your calendar. The app cannot see your other events.",
     "NSRemindersUsageDescription": "Tasks you choose are added to your Reminders.",
-    "NSRemindersFullAccessUsageDescription": "Tasks you choose are added to your Reminders."
+    "NSRemindersFullAccessUsageDescription": "Tasks you choose are added to your Reminders.",
+    "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image."
   }
 }

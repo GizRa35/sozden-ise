@@ -6,6 +6,7 @@
     "NSCalendarsUsageDescription": "Les tâches choisies sont ajoutées à ton calendrier.",
     "NSCalendarsWriteOnlyAccessUsageDescription": "Les tâches choisies sont ajoutées à ton calendrier. L’app ne voit pas tes autres événements.",
     "NSRemindersUsageDescription": "Les tâches choisies sont ajoutées aux Rappels.",
-    "NSRemindersFullAccessUsageDescription": "Les tâches choisies sont ajoutées aux Rappels."
+    "NSRemindersFullAccessUsageDescription": "Les tâches choisies sont ajoutées aux Rappels.",
+    "NSPhotoLibraryUsageDescription": "Sözden İşe n’utilise pas tes photos. Demandé seulement si tu choisis de partager une image."
   }
 }

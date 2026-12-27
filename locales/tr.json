@@ -6,6 +6,7 @@
     "NSCalendarsUsageDescription": "Seçtiğin görevler takvimine eklenir.",
     "NSCalendarsWriteOnlyAccessUsageDescription": "Seçtiğin görevler takvimine eklenir. Uygulama diğer etkinliklerini göremez.",
     "NSRemindersUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir.",
-    "NSRemindersFullAccessUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir."
+    "NSRemindersFullAccessUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir.",
+    "NSPhotoLibraryUsageDescription": "Sözden İşe fotoğraflarını kullanmaz. Bu izin yalnızca bir görsel paylaşmayı seçersen sorulur."
   }
 }

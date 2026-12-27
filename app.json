@@ -8,30 +8,88 @@
     "scheme": "sozdenise",
     "userInterfaceStyle": "light",
     "backgroundColor": "#EEF1F7",
-    "platforms": ["ios", "web"],
-    "locales": { "tr": "./locales/tr.json", "en": "./locales/en.json", "de": "./locales/de.json", "es": "./locales/es.json", "fr": "./locales/fr.json" },
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "locales": {
+      "tr": "./locales/tr.json",
+      "en": "./locales/en.json",
+      "de": "./locales/de.json",
+      "es": "./locales/es.json",
+      "fr": "./locales/fr.json"
+    },
     "ios": {
       "bundleIdentifier": "com.gizra35.sozdenise",
       "supportsTablet": false,
       "buildNumber": "1",
       "appleTeamId": "7K8SDL5G3Q",
-      "config": { "usesNonExemptEncryption": false },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleDevelopmentRegion": "en",
-        "CFBundleLocalizations": ["tr", "en", "de", "es", "fr"],
-        "NSSpeechRecognitionUsageDescription": "Speech is turned into text on your phone to find the tasks in it. It is not sent anywhere."
+        "CFBundleLocalizations": [
+          "tr",
+          "en",
+          "de",
+          "es",
+          "fr"
+        ],
+        "NSSpeechRecognitionUsageDescription": "Speech is turned into text on your phone to find the tasks in it. It is not sent anywhere.",
+        "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image."
       }
     },
-    "web": { "bundler": "metro", "output": "single" },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
     "plugins": [
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 180, "resizeMode": "contain", "backgroundColor": "#1A1F3D" }],
-      ["expo-audio", { "microphonePermission": "The microphone records your meetings and voice notes. Recordings stay on your phone.", "enableBackgroundRecording": true, "enableBackgroundPlayback": false }],
-      ["expo-calendar", { "calendarPermission": "Tasks you choose are added to your calendar.", "writeOnlyCalendarPermission": "Tasks you choose are added to your calendar. The app cannot see your other events.", "remindersPermission": "Tasks you choose are added to your Reminders.", "writeOnlyAccess": true }],
-      "expo-localization", "expo-font", "expo-sharing",
-      ["expo-notifications", { "color": "#1A1F3D" }],
-      ["react-native-google-mobile-ads", { "iosAppId": "ca-app-pub-3940256099942544~1458002511", "androidAppId": "ca-app-pub-3940256099942544~3347511713", "delayAppMeasurementInit": true }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#1A1F3D"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "The microphone records your meetings and voice notes. Recordings stay on your phone.",
+          "enableBackgroundRecording": true,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Tasks you choose are added to your calendar.",
+          "writeOnlyCalendarPermission": "Tasks you choose are added to your calendar. The app cannot see your other events.",
+          "remindersPermission": "Tasks you choose are added to your Reminders.",
+          "writeOnlyAccess": true
+        }
+      ],
+      "expo-localization",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#1A1F3D"
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "delayAppMeasurementInit": true
+        }
+      ],
       "expo-iap"
     ]
   }
