@@ -1,6 +1,6 @@
 import { parseWhen } from './dates';
 import { NAMES, NOT_NAMES } from './names';
-import { capital, lower, sentences, tokenize, type Lang, type Token } from './text';
+import { capital, lower, sentences, tokenize, type Lang, type Sentence, type Token } from './text';
 
 export type Who = { kind: 'me' } | { kind: 'name'; name: string } | null;
 export type Extracted = { title: string; who: Who; due: number | null; hasTime: boolean; quote: string; pos: number; at: number };
@@ -125,8 +125,9 @@ const NOT_TASK: Record<Lang, RegExp> = {
 };
 
 /* ---------- Kişi bulma ---------- */
+const NOT_CAP = /^(?:pazar|salı|çarşamba|perşembe|cuma|pazartesi|cumartesi|ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|zoom|teams|google|excel|instagram|whatsapp|türkiye|istanbul|ankara|izmir|allah|atatürk)/;
 type Person = { name: string; from: number; to: number };
-function findPerson(tk: Token[], lang: Lang, known: string[], need: boolean): Person | null {
+function findPerson(tk: Token[], lang: Lang, known: string[], need: boolean, midCap = false): Person | null {
   const kn = new Map(known.map((k) => [lower(k, lang), k]));
   const cands: (Person & { score: number })[] = [];
   tk.forEach((t, i) => {
@@ -153,7 +154,10 @@ function findPerson(tk: Token[], lang: Lang, known: string[], need: boolean): Pe
     cands.push({ name: kn.get(t.base) ?? capital(t.raw.split(/['’]/)[0], lang) + (title ? ' ' + capital(nx, lang) : ''), from: i, to: i + (title ? 2 : 1), score });
   });
   cands.sort((a, b) => b.score - a.score);
-  return cands[0] && cands[0].score > 1 ? cands[0] : null;
+  if (cands[0] && cands[0].score > 1) return cands[0];
+  // Dikte, cümle ortasında yalnızca özel adları büyük yazar: listede olmayan adlar (Rıfkı, Şükran)
+  if (midCap && tk[0] && /^\p{Lu}\p{Ll}+$/u.test(tk[0].raw) && !tk[0].suf && tk[0].raw.length > 2 && !TR_START.test(tk[0].w) && !NOT_CAP.test(tk[0].w)) return { name: tk[0].raw, from: 0, to: 1 };
+  return null;
 }
 
 export function cleanTitle(s: string, lang: Lang): string {
@@ -198,10 +202,26 @@ export function splitUnpunctuated(s: string, known: string[] = []): { text: stri
   return keep.slice(0, -1).map((p, i) => ({ text: s.slice(p, keep[i + 1]).trimEnd(), start: p }));
 }
 
+/** "Ayşe. Cumaya kadar sunumu hazırlasın.": tek başına kalan ad sonraki cümleye bağlanır */
+function joinNames(list: Sentence[], text: string, lang: Lang, known: string[]): Sentence[] {
+  const kn = new Set(known.map((k) => lower(k, lang)));
+  const out: Sentence[] = [];
+  for (const s of list) {
+    const prev = out[out.length - 1];
+    const tk = prev ? tokenize(prev.text, lang) : [];
+    const alone = tk.length > 0 && tk.length <= 2 && tk.every((t, i) => kn.has(t.base) || NAMES[lang].has(t.base) || (i > 0 && /^(?:bey|hanım|hoca|abi|abla)$/.test(t.base)));
+    if (prev && alone && s.start - prev.end < 3) {
+      // Uzunluk değişmesin diye aradaki nokta boşlukla değiştirilir (metindeki konumlar kaymaz)
+      out[out.length - 1] = { ...prev, text: prev.text.replace(/[.!?…]+$/, (m) => ' '.repeat(m.length)) + text.slice(prev.end, s.start).replace(/\S/g, ' ') + s.text, end: s.end };
+    } else out.push(s);
+  }
+  return out;
+}
+
 /** Kurallarla görev ayıklama: her iPhone'da, internetsiz çalışır. */
 export function extractTasks(text: string, lang: Lang, known: string[] = [], now = new Date(), marks: { pos: number; at: number }[] = []): Extracted[] {
   const out: Extracted[] = [];
-  for (const sen of sentences(text, marks)) {
+  for (const sen of joinNames(sentences(text, marks), text, lang, known)) {
     // Virgülle bağlanan iki ayrı iş: "Ayşe raporu yazsın, Mehmet de müşteriyi arasın"
     const pieces = lang === 'tr' ? splitUnpunctuated(sen.text, known).flatMap((u) => splitClauses(u.text, lang).map((c) => ({ text: c.text, start: c.start + u.start }))) : splitClauses(sen.text, lang);
     for (const part of pieces) {
@@ -217,7 +237,8 @@ export function extractTasks(text: string, lang: Lang, known: string[] = [], now
       const spans: [number, number][] = [...(when?.spans ?? [])];
       const hasMe = tk.some((t) => ME[lang].includes(t.w));
       if (lang === 'tr') {
-        person = findPerson(tk, lang, known, true);
+        const before = text.slice(0, sen.start + part.start).trimEnd();
+        person = findPerson(tk, lang, known, true, !!before && !/[.!?…\n]$/.test(before));
         // Tarih çıkarılınca fiil sona gelir: "projeyi teslim edeceğiz ay sonunda"
         const rest = cut(s, when?.spans ?? []);
         const f = trTask(rest, tokenize(rest, lang), !!person);
@@ -314,6 +335,17 @@ export function checkAi(list: AiTask[], text: string, offset: number, lang: Lang
     for (const m of marks) { if (m.pos > offset + pos) break; at = m.at; }
     const name = known.find((k) => lower(k, lang) === pl) ?? p;
     out.push({ title, who: me ? { kind: 'me' } : real ? { kind: 'name', name: capital(name, lang) } : null, due: when?.due ?? null, hasTime: !!when?.hasTime, quote, pos: offset + pos, at });
+  }
+  // Model kişiyi ya da tarihi atladıysa kuralların bulduğuyla tamamla
+  const key = (t: string) => new Set(tokenize(t, lang).map((x) => x.base.slice(0, 5)));
+  for (const r of extractTasks(text, lang, known, now)) {
+    const a = key(r.title);
+    const m = out.find((o) => { const b = key(o.title); return [...a].filter((k) => b.has(k)).length / Math.max(1, Math.min(a.size, b.size)) >= 0.6; });
+    if (!m) continue;
+    if (r.who?.kind === 'name') m.who = r.who; else m.who ??= r.who;
+    if (r.due && !m.due) { m.due = r.due; m.hasTime = r.hasTime; }
+    m.quote = r.quote; m.pos = offset + r.pos;
+    m.at = marks.filter((k) => k.pos <= m.pos).pop()?.at ?? m.at;
   }
   return dedupe(out, lang);
 }

@@ -104,7 +104,12 @@ function Inner({ rec, onClose, onLimit }: { rec: Rec; onClose: () => void; onLim
                 <Btn kind="light" icon="plus" label={L('Görev ekle', 'Add a task', 'Aufgabe hinzufügen', 'Añadir tarea', 'Ajouter une tâche')} onPress={() => setEdit(newTask(rec.id))} />
                 {noDate && target === 'calendar' ? <T kind="small">{L(`${noDate} görevin tarihi yok. Takvime eklemek için dokunup tarih seç.`, `${noDate} without a date. Tap one to pick a day for the calendar.`, `${noDate} ohne Datum. Tippe darauf, um einen Tag zu wählen.`, `${noDate} sin fecha. Toca una para elegir el día.`, `${noDate} sans date. Touche pour choisir un jour.`)}</T> : null}
               </View>
-            ) : <Transcript text={rec.text} tasks={tasks} onPick={setEdit} />}
+            ) : (
+              <View style={{ gap: 12 }}>
+                <Transcript text={rec.text} tasks={tasks} onPick={setEdit} />
+                <Btn kind="light" icon="wave" label={L('Görevleri yeniden çıkar', 'Find the tasks again', 'Aufgaben neu finden', 'Volver a sacar las tareas', 'Retrouver les tâches')} onPress={() => Alert.alert(L('Görevler yeniden çıkarılsın mı?', 'Find the tasks again?', 'Aufgaben neu finden?', '¿Volver a sacar las tareas?', 'Retrouver les tâches ?'), L('Bu kayıttaki görevler ve yaptığın değişiklikler yenilenir. Hakkından düşmez.', 'Tasks in this recording and your edits are replaced. It doesn’t use a free analysis.', 'Aufgaben und Änderungen werden ersetzt. Kostet keine Analyse.', 'Se sustituyen las tareas y tus cambios. No gasta un análisis.', 'Les tâches et tes modifications sont remplacées. Cela n’utilise pas d’analyse.'), [{ text: L('Vazgeç', 'Cancel', 'Abbrechen', 'Cancelar', 'Annuler'), style: 'cancel' }, { text: L('Yeniden çıkar', 'Find again', 'Neu finden', 'Volver a sacar', 'Retrouver'), onPress: () => { setTab('tasks'); run(); } }])} />
+              </View>
+            )}
           </>
         ) : null}
       </View>

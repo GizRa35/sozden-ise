@@ -44,7 +44,11 @@ export function joinSegments(segs: Segment[], pause = 0.75): { text: string; mar
     if (text) {
       const gap = s.start - prevEnd;
       const ended = /[.!?…]$/.test(text);
-      if (gap > 2.5) text += ended ? '\n' : '.\n';
+      // "Ayşe ... cumaya kadar": tek kelimeden sonra duraklamak cümle sonu değildir
+      const words = (text.split(/[.!?…\n]/).pop() ?? '').trim().split(/\s+/).filter(Boolean).length;
+      const short = !ended && (words < 3 || /^\p{Lu}/u.test(text.split(/\s+/).pop() ?? ''));
+      if (short) text += ' ';
+      else if (gap > 2.5) text += ended ? '\n' : '.\n';
       else if (gap > pause && !ended && !/[,;:]$/.test(text)) text += '. ';
       else if (!/^[.,!?;:…]/.test(t)) text += ' ';
     }

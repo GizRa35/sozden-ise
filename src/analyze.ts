@@ -47,7 +47,8 @@ export async function analyze(id: string): Promise<Outcome> {
   if (prog) return 'busy';
   const rec = getState().recs.find((r) => r.id === id);
   if (!rec) return 'error';
-  const free = rec.sample;
+  // Metni hazır kaydı yeniden taramak hak harcamaz
+  const free = rec.sample || rec.status === 'done';
   if (!free && !isPurchased() && leftOf(getState()) <= 0) return 'limit';
   setProg({ id, stage: 'text', p: 0 });
   patchRec(id, { status: 'working', error: undefined });
