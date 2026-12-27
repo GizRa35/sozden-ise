@@ -99,15 +99,18 @@ function trialOf(p: any): { days: number; token?: string } {
   return { days, token: free.offerTokenAndroid ?? base?.offerTokenAndroid ?? undefined };
 }
 
+/** Yazı tipimiz ₺ işaretini sterline benzer çiziyor; "₺399,99" yerine "399,99 TL" göster */
+export const tl = (s: string) => (s.includes('₺') ? `${s.replace(/₺/g, '').trim()} TL` : s);
+
 let subProducts: any[] = []; // eslint-disable-line @typescript-eslint/no-explicit-any
 export async function getPlans(): Promise<Plan[]> {
   // Yalnızca mağaza inceleme görseli için web denemesinde
   if (Platform.OS === 'web' && process.env.EXPO_PUBLIC_DENEME === '1') {
     const tr = lang === 'tr';
     return [
-      { sku: SKU_YEAR, kind: 'yearly', price: tr ? '₺399,99' : '$19.99', amount: tr ? 399.99 : 19.99, trialDays: 0 },
-      { sku: SKU_MONTH, kind: 'monthly', price: tr ? '₺79,99' : '$3.99', amount: tr ? 79.99 : 3.99, trialDays: 0 },
-      { sku: SKU_LIFE, kind: 'life', price: tr ? '₺999,99' : '$49.99', amount: tr ? 999.99 : 49.99, trialDays: 0 },
+      { sku: SKU_YEAR, kind: 'yearly', price: tr ? tl('₺399,99') : '$19.99', amount: tr ? 399.99 : 19.99, trialDays: 0 },
+      { sku: SKU_MONTH, kind: 'monthly', price: tr ? tl('₺79,99') : '$3.99', amount: tr ? 79.99 : 3.99, trialDays: 0 },
+      { sku: SKU_LIFE, kind: 'life', price: tr ? tl('₺999,99') : '$49.99', amount: tr ? 999.99 : 49.99, trialDays: 0 },
     ];
   }
   if (!(await connect())) return [];
@@ -119,10 +122,10 @@ export async function getPlans(): Promise<Plan[]> {
       const p = subs.find((x: any) => x.id === sku); // eslint-disable-line @typescript-eslint/no-explicit-any
       if (!p) continue;
       const tr = trialOf(p);
-      out.push({ sku: p.id, kind, price: p.displayPrice, amount: Number(p.price) || 0, trialDays: tr.days, offerToken: tr.token });
+      out.push({ sku: p.id, kind, price: tl(p.displayPrice), amount: Number(p.price) || 0, trialDays: tr.days, offerToken: tr.token });
     }
     const life = ((await IAP.fetchProducts({ skus: [SKU_LIFE], type: 'in-app' })) || [])[0];
-    if (life) out.push({ sku: life.id, kind: 'life', price: life.displayPrice, amount: Number(life.price) || 0, trialDays: 0 });
+    if (life) out.push({ sku: life.id, kind: 'life', price: tl(life.displayPrice), amount: Number(life.price) || 0, trialDays: 0 });
     return out;
   } catch {
     return [];
