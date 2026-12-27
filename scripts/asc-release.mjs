@@ -112,11 +112,30 @@ await api('PATCH', `/appStoreVersions/${ver.id}/relationships/build`, { data: { 
 console.log(`Yapı ${BUILD} sürüme bağlandı ✅`);
 
 // 5) İncelemeye gönder
-if (!SUBMIT) { console.log('SUBMIT=hayır: gönderilmedi.'); process.exit(0); }
+if (!SUBMIT) {
+  // Göndermeden önce eksik listesi
+  const say = async (n, f) => { try { console.log(n + ':', await f()); } catch (e) { console.log(n + ': HATA ' + String(e).slice(0, 200)); } };
+  await say('Bağlı yapı', async () => (await api('GET', `/appStoreVersions/${ver.id}/build`)).data?.attributes?.version);
+  await say('Sürüm', async () => { const v = (await api('GET', `/appStoreVersions/${ver.id}`)).data.attributes; return `${v.versionString} ${v.appStoreState} yayın: ${v.releaseType} telif: ${v.copyright}`; });
+  await say('İnceleme telefonu', async () => ((await api('GET', `/appStoreVersions/${ver.id}/appStoreReviewDetail`)).data.attributes.contactPhone ? 'var' : 'YOK'));
+  for (const l of (await api('GET', `/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) await say('Dil ' + l.attributes.locale, async () => {
+    const sets = (await api('GET', `/appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data;
+    let n = 0; for (const x of sets) n += (await api('GET', `/appScreenshotSets/${x.id}/appScreenshots`)).data.filter((y) => y.attributes.assetDeliveryState?.state === 'COMPLETE').length;
+    return `açıklama ${l.attributes.description?.length ?? 0}, anahtar ${l.attributes.keywords?.length ?? 0}, destek ${l.attributes.supportUrl ? 'var' : 'YOK'}, görsel ${n}`;
+  });
+  const info = (await api('GET', `/apps/${APP_ID}/appInfos`)).data[0];
+  await say('Kategori', async () => (await api('GET', `/appInfos/${info.id}/primaryCategory`)).data?.id);
+  for (const l of (await api('GET', `/appInfos/${info.id}/appInfoLocalizations`)).data) console.log('Ad', l.attributes.locale, '|', l.attributes.name, '|', l.attributes.subtitle, '| gizlilik', l.attributes.privacyPolicyUrl ? 'var' : 'YOK');
+  await say('Uygulama fiyatı', async () => ((await api('GET', `/apps/${APP_ID}/appPriceSchedule`)).data ? 'var' : 'YOK'));
+  for (const g of (await api('GET', `/apps/${APP_ID}/subscriptionGroups`)).data) for (const x of (await api('GET', `/subscriptionGroups/${g.id}/subscriptions`)).data) console.log('Abonelik', x.attributes.productId, x.attributes.state);
+  for (const x of (await api('GET', `/v1/apps/${APP_ID}/inAppPurchasesV2`.replace('/v1/', '/'))).data) console.log('Ürün', x.attributes.productId, x.attributes.state);
+  console.log('SUBMIT=hayır: gönderilmedi.');
+  process.exit(0);
+}
 
 // 5a) Henüz incelenmemiş uygulama içi ürünleri (Premium) bu sürümle birlikte gönder
 try {
-  const iaps = await api('GET', `/v1/apps/${APP_ID}/inAppPurchasesV2?limit=50`);
+  const iaps = await api('GET', `/apps/${APP_ID}/inAppPurchasesV2?limit=50`);
   for (const p of iaps.data) {
     if (p.attributes.state === 'READY_TO_SUBMIT') {
       await api('POST', '/inAppPurchaseSubmissions', { data: { type: 'inAppPurchaseSubmissions',
