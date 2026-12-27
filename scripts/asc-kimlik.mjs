@@ -28,3 +28,14 @@ if (have) console.log('Zaten var:', ID);
 else { await api('POST', '/bundleIds', { data: { type: 'bundleIds', attributes: { identifier: ID, name: 'Sozden Ise', platform: 'IOS' } } }); console.log('Kaydedildi:', ID); }
 const apps = await api('GET', `/apps?filter[bundleId]=${ID}`);
 console.log('Uygulama kaydı:', apps.data.map((x) => x.id).join(',') || 'yok');
+
+// Uygulamada reklam var: yaş derecelendirmesinde de öyle yazmalı
+const APP = apps.data[0]?.id;
+if (APP) {
+  const info = (await api('GET', `/apps/${APP}/appInfos`)).data[0];
+  const ar = (await api('GET', `/appInfos/${info.id}/ageRatingDeclaration`)).data;
+  if (ar.attributes.advertising !== true) await api('PATCH', `/ageRatingDeclarations/${ar.id}`, { data: { type: 'ageRatingDeclarations', id: ar.id, attributes: { advertising: true } } });
+  console.log('Reklam var mı:', (await api('GET', `/appInfos/${info.id}/ageRatingDeclaration`)).data.attributes.advertising);
+  const b = await api('GET', `/builds?filter[app]=${APP}&limit=5`);
+  console.log('Paketler:', b.data.map((x) => `${x.attributes.version} ${x.attributes.processingState}`).join(', ') || 'yok');
+}

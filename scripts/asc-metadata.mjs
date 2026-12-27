@@ -95,7 +95,7 @@ await step('Yaş derecelendirmesi', async () => {
       const k = m && (m[1] || m[2]);
       if (!k || i === 39) throw e;
       if (/REQUIRED/.test(e.message) && !(k in attrs)) attrs[k] = 'NONE';
-      else if (attrs[k] === 'NONE') attrs[k] = false;
+      else if (attrs[k] === 'NONE') attrs[k] = k === 'advertising';
       else delete attrs[k];
     }
   }
