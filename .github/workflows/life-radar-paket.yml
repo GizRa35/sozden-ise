@@ -1,0 +1,140 @@
+# Life Radar'ı (GizRa35/life-radar) bu depodaki Apple anahtarıyla imzalayıp TestFlight'a yükler.
+# Önce life-radar'da "iOS imzasız derleme" çalıştırılmalı; Firebase ayar dosyası oradaki derlemeden alınır.
+name: Life Radar paketi (parça)
+
+on:
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: true
+    outputs:
+      basladi:
+        value: ${{ jobs.build.outputs.basladi }}
+      yapi:
+        value: ${{ jobs.build.outputs.yapi }}
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TEAM_ID: 7K8SDL5G3Q
+  API_BASE: https://life-radar.liferadar-kaya.workers.dev
+  EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+  EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    outputs:
+      basladi: ${{ steps.basla.outputs.basladi }}
+      yapi: ${{ steps.yukle.outputs.yapi }}
+    steps:
+      - id: basla
+        run: echo basladi=evet >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: GizRa35/life-radar
+          path: lr
+      - name: Apple anahtarını hazırla
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+          [ -f eas.json ] || echo '{"submit":{"production":{"ios":{}}}}' > eas.json
+          node scripts/asc-find-key.mjs
+      - name: Firebase ayar dosyasını imzasız derlemeden al
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.run_id }}" -R GizRa35/life-radar -n imzasiz-app -D "$RUNNER_TEMP/app"
+          ditto -x -k "$RUNNER_TEMP/app/Runner.app.zip" "$RUNNER_TEMP/app"
+          cp "$RUNNER_TEMP/app/Runner.app/GoogleService-Info.plist" lr/ios/Runner/GoogleService-Info.plist
+          plutil -convert xml1 lr/ios/Runner/GoogleService-Info.plist
+          plutil -lint lr/ios/Runner/GoogleService-Info.plist
+
+      - name: En güncel Xcode'u seç (Firebase SDK Swift 6 / Xcode 16+ ister)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.24.5
+          channel: stable
+          cache: true
+
+      - name: Araçlar
+        run: gem install xcodeproj || sudo gem install xcodeproj
+
+      - name: Flutter paketleri
+        working-directory: lr
+        run: flutter pub get
+
+      - name: CocoaPods
+        run: cd lr/ios && pod install
+
+      - name: Widget hedefini ekle
+        run: ruby lr/ios/add_widget_target.rb
+
+      - name: Flutter iOS derle (imzasız)
+        working-directory: lr
+        run: |
+          BUILD_NUM=$(date +%s)
+          echo "BUILD_NUM=$BUILD_NUM" >> "$GITHUB_ENV"
+          flutter build ios --release --no-codesign \
+            --build-number=$BUILD_NUM \
+            --dart-define=API_BASE=$API_BASE
+
+      - name: Arşivle (otomatik imzalama, ASC anahtarıyla)
+        run: |
+          xcodebuild -workspace lr/ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$EXPO_ASC_API_KEY_PATH" \
+            -authenticationKeyID "$EXPO_ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM=$TEAM_ID \
+            archive
+
+      - name: ExportOptions.plist oluştur
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>destination</key><string>export</string>
+          </dict>
+          </plist>
+          EOF
+
+      - name: IPA dışa aktar
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportPath "$RUNNER_TEMP/ipa" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$EXPO_ASC_API_KEY_PATH" \
+            -authenticationKeyID "$EXPO_ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID"
+
+      - name: TestFlight'a yükle
+        id: yukle
+        run: |
+          mkdir -p ~/private_keys
+          cp "$EXPO_ASC_API_KEY_PATH" ~/private_keys/AuthKey_${EXPO_ASC_KEY_ID}.p8
+          xcrun altool --upload-app -f "$(ls "$RUNNER_TEMP"/ipa/*.ipa)" -t ios --apiKey "$EXPO_ASC_KEY_ID" --apiIssuer "$EXPO_ASC_ISSUER_ID"
+          echo "YAPI NUMARASI: $BUILD_NUM"
+          echo "yapi=$BUILD_NUM" >> "$GITHUB_OUTPUT"
