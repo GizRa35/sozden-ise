@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { native, type AiState, type SpeechState } from '../modules/soz-analiz';
 import { checkAi, chunks, dedupe, extractTasks, type Extracted } from './engine/extract';
 import { joinSegments, LOCALE, type Lang } from './engine/text';
-import { audioUri } from './files';
+import { audioUri, hasAudio } from './files';
 import { isPurchased } from './premium';
 import { getState, leftOf, patchRec, setState, spend, toTasks } from './store';
 
@@ -57,6 +57,7 @@ export async function analyze(id: string): Promise<Outcome> {
     let { text, marks } = rec;
     if (!text) {
       if (!native || !rec.file) throw new Error('dil');
+      if (!hasAudio(rec.file)) throw new Error('kayıpdosya');
       const segs = await native.transcribe(audioUri(rec.file), LOCALE[rec.lang]);
       ({ text, marks } = joinSegments(segs));
       if (!text.trim()) throw new Error('bos');
@@ -72,7 +73,7 @@ export async function analyze(id: string): Promise<Outcome> {
     return 'ok';
   } catch (e) {
     const m = String((e as Error)?.message ?? e);
-    patchRec(id, { status: 'error', error: /izin/.test(m) ? 'izin' : /\bdil\b/.test(m) ? 'dil' : /bos|No speech/i.test(m) ? 'bos' : /iptal|cancel/i.test(m) ? 'iptal' : 'genel', why: m.replace(/^.*Caused by:\s*/s, '').replace(/^→\s*/, '').slice(0, 220) });
+    patchRec(id, { status: 'error', error: /kayıpdosya/.test(m) ? 'dosya' : /izin/.test(m) ? 'izin' : /\bdil\b/.test(m) ? 'dil' : /bos|No speech/i.test(m) ? 'bos' : /iptal|cancel/i.test(m) ? 'iptal' : 'genel', why: m.replace(/^.*Caused by:\s*/s, '').replace(/^→\s*/, '').slice(0, 220) });
     return 'error';
   } finally {
     sub?.remove();
