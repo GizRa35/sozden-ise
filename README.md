@@ -8,3 +8,6 @@ Toplantı kaydından görev, kişi ve tarih çıkaran iPhone uygulaması (Expo, 
 - **Pro:** `sozdenise_aylik`, `sozdenise_yillik`, `sozdenise_omur`. Ücretsiz: ayda 3 analiz, ödüllü reklam +1.
 - **Mağaza:** `scripts/magaza-yazilari.py`, `scripts/gorseller.py`
 - **Yayın:** `testflight` dalı deneme reklamıyla, `magaza-surumu` dalı gerçek reklamla paketler. `magaza` dalı mağaza bilgilerini günceller.
+
+## Sıradaki aşama (gelir gelince hemen)
+Zoom eklentisi, ardından Teams: toplantıya katılıp kaydeden bot. Sunucu ve yazıya dökme masrafı olduğu için ayrı, daha pahalı paket. Gizlilik metni ve "ses telefondan çıkmaz" sözü bu paket için ayrıca yazılmalı.
