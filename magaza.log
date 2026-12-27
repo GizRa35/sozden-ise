@@ -1,0 +1,51 @@
+##### metadata
+Sürüm: 1.0 PREPARE_FOR_SUBMISSION
+Yaş alanları: {"advertising":true,"alcoholTobaccoOrDrugUseOrReferences":"NONE","contests":"NONE","datingAndRelationships":false,"gambling":false,"gamblingSimulated":"NONE","gunsOrOtherWeapons":"NONE","healthOrWellnessTopics":false,"kidsAgeBand":null,"lootBox":false,"medicalOrTreatmentInformation":"NONE","messagingAndChat":false,"parentalControls":false,"profanityOrCrudeHumor":"NONE","ageAssurance":false,"sexualContentGraphicAndNudity":"NONE","sexualContentOrNudity":"NONE","sharedLocation":false,"socialMedia":false,"socialMediaAgeRestricted":false,"horrorOrFearThemes":"NONE","matureOrSuggestiveThemes":"NONE","unrestrictedWebAccess":false,"userGeneratedContent":false,"violenceCartoonOrFantasy":"NONE","violenceRealisticProlongedGraphicOrSadistic":"NONE","violenceRealistic":"NONE","ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ tr · Ad, alt başlık, gizlilik adresi — Sözden İşe: Sesli Not ve Görev · Toplantı Kaydı, Yazıya Dökme
+✅ en-US · Ad, alt başlık, gizlilik adresi — Sözden İşe: Voice Notes, Tasks · Meeting Recorder & Transcript
+✅ de-DE · Ad, alt başlık, gizlilik adresi — Sözden İşe: Sprachnotiz & ToDo · Meeting aufnehmen, Protokoll
+✅ es-ES · Ad, alt başlık, gizlilik adresi — Sözden İşe: Notas de Voz · Grabar Reuniones y Tareas
+✅ fr-FR · Ad, alt başlık, gizlilik adresi — Sözden İşe: Notes Vocales · Réunion, Tâches et Rappels
+✅ Kategoriler — PRODUCTIVITY / BUSINESS
+✅ tr · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1948 karakter, anahtar kelime 95/100
+✅ en-US · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1924 karakter, anahtar kelime 98/100
+✅ de-DE · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1376 karakter, anahtar kelime 96/100
+✅ es-ES · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1314 karakter, anahtar kelime 94/100
+✅ fr-FR · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1411 karakter, anahtar kelime 98/100
+✅ Telif hakkı — 2026 Gizem Kiraz Kaya
+✅ Yaş derecelendirmesi — şiddet/yetişkin içerik yok · reklam: var
+✅ Fiyat: Ücretsiz — 0 ₺
+✅ Satış ülkeleri — varsayılan (tüm ülkeler) — değiştirilmedi
+❌ İnceleme ekibi bilgileri — Telefon numarası eksik — store/appstore-tr.json içine review.contactPhone eklenmeli (ör. +90 5xx xxx xx xx)
+##### extras
+
+===== ÖZET =====
+✅ Mağaza görselleri (tr, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (en-US, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (de-DE, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (es-ES, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (fr-FR, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Abonelik grubu (Sözden İşe Pro) — zaten var
+✅ Abonelik sozdenise_yillik — zaten var
+✅ sozdenise_yillik: Türkçe/İngilizce ad
+✅ sozdenise_yillik: satış ülkeleri — 175 ülke
+✅ sozdenise_yillik: fiyatlar — zaten var
+✅ sozdenise_yillik: inceleme görseli — zaten var
+✅ Abonelik sozdenise_aylik — zaten var
+✅ sozdenise_aylik: Türkçe/İngilizce ad
+✅ sozdenise_aylik: satış ülkeleri — 175 ülke
+✅ sozdenise_aylik: fiyatlar — zaten var
+✅ sozdenise_aylik: inceleme görseli — zaten var
+✅ Ömür boyu ürün (sozdenise_omur) — hazır
+sozdenise_aylik ONE_MONTH READY_TO_SUBMIT
+sozdenise_yillik ONE_YEAR READY_TO_SUBMIT
+##### fixes
+Yaş alanları: {"advertising":true,"alcoholTobaccoOrDrugUseOrReferences":"NONE","contests":"NONE","datingAndRelationships":false,"gambling":false,"gamblingSimulated":"NONE","gunsOrOtherWeapons":"NONE","healthOrWellnessTopics":false,"kidsAgeBand":null,"lootBox":false,"medicalOrTreatmentInformation":"NONE","messagingAndChat":false,"parentalControls":false,"profanityOrCrudeHumor":"NONE","ageAssurance":false,"sexualContentGraphicAndNudity":"NONE","sexualContentOrNudity":"NONE","sharedLocation":false,"socialMedia":false,"socialMediaAgeRestricted":false,"horrorOrFearThemes":"NONE","matureOrSuggestiveThemes":"NONE","unrestrictedWebAccess":false,"userGeneratedContent":false,"violenceCartoonOrFantasy":"NONE","violenceRealisticProlongedGraphicOrSadistic":"NONE","violenceRealistic":"NONE","ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ İçerik hakları: üçüncü taraf içerik yok
+✅ Yaş derecesi: boş kalan sorular — dolduruldu: 
+✅ Satış ülkeleri: Çin anakarası hariç hepsi — Çin zaten kapalı
+✅ Premium ürününün durumu — sozdenise_omur: READY_TO_SUBMIT
