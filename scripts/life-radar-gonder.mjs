@@ -1,5 +1,5 @@
 // Life Radar'ın yüklenen yapısını hazır sürüme bağlar ve Apple incelemesine gönderir.
-// Yalnızca yenilikler metnini yazar; ad, içerik hakları, fiyat gibi bilgilere dokunmaz.
+// Yenilikler metnini ve Apple'ın yeni yaş sorularını (sosyal medya, konum paylaşma, tanışma: yok) yazar; ad, içerik hakları, fiyat gibi bilgilere dokunmaz.
 // Ortam: ASC_APP_ID, VERSION, BUILD
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -65,6 +65,19 @@ for (const l of (await api('GET', `/appStoreVersions/${ver.id}/appStoreVersionLo
 }
 await api('PATCH', `/appStoreVersions/${ver.id}/relationships/build`, { data: { type: 'builds', id: build.id } });
 console.log('Yapı bağlandı ✅');
+// Apple'ın yeni yaş soruları: uygulamada sosyal medya, kullanıcılar arası konum paylaşma ve tanışma yok (kodda doğrulandı).
+// Daha önce verilmiş cevaplara dokunulmaz; yalnızca boş olanlar doldurulur.
+{
+  const infos = (await api('GET', `/apps/${APP_ID}/appInfos`)).data;
+  const info = infos.find((i) => !['READY_FOR_DISTRIBUTION', 'READY_FOR_SALE'].includes(i.attributes.appStoreState || i.attributes.state)) || infos[0];
+  const ar = (await api('GET', `/appInfos/${info.id}/ageRatingDeclaration`)).data;
+  console.log('Yaş cevapları:', JSON.stringify(ar.attributes));
+  const bos = Object.keys(ar.attributes).filter((k) => /^(socialMedia|locationSharing|dating)/i.test(k) && ar.attributes[k] === null);
+  if (bos.length) {
+    console.log('Boş yeni sorular → yok:', bos.join(', '));
+    await api('PATCH', `/ageRatingDeclarations/${ar.id}`, { data: { type: 'ageRatingDeclarations', id: ar.id, attributes: Object.fromEntries(bos.map((k) => [k, false])) } });
+  }
+}
 const acik = await api('GET', `/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`);
 const sub = acik.data[0] ?? (await api('POST', '/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: APP_ID } } } } })).data;
 try {
