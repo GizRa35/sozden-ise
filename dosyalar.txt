@@ -1,0 +1,11 @@
+/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/6A1F7F89-6752-492B-8CCB-0FE86EC4EF5F/Documents:
+total 0
+drwxr-xr-x  3 runner  staff   96 Dec 27 14:21 .
+drwxr-xr-x@ 7 runner  staff  224 Dec 27 14:20 ..
+drwxr-xr-x  3 runner  staff   96 Dec 27 14:21 ses
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/6A1F7F89-6752-492B-8CCB-0FE86EC4EF5F/Documents/ses:
+total 104
+drwxr-xr-x  3 runner  staff     96 Dec 27 14:21 .
+drwxr-xr-x  3 runner  staff     96 Dec 27 14:21 ..
+-rw-r--r--  1 runner  staff  52006 Dec 27 14:21 44pj4b8my5xslwo.m4a

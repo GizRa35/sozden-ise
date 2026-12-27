@@ -1,0 +1,3 @@
+com.gizra35.sozdenise: 46983
+Sun Dec 27 14:21:34 UTC 2026
+46983	0	UIKitApplication:com.gizra35.sozdenise[81f4][rb-legacy]
