@@ -18,7 +18,7 @@ jobs:
           L=../../ses.log; t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
           { sw_vers; date; } > $L
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)"
-          t 20 say -v Yelda -o tr.aiff "Ayşe cumaya kadar sunumu hazırlasın. Mehmet yarın saat üçte müşteriyi arayacak. Ben bütçeyi güncelleyeceğim." >> $L 2>&1 || echo "Yelda yok" >> $L
+          t 20 say -v Yelda -o tr.aiff "Ayşe cumaya kadar sunumu hazırlasın. Mehmet yarın saat üçte müşteriyi arayacak. Ben bütçeyi güncelleyeceğim. Elif sözleşmeyi pazartesiye kadar avukata göndersin." >> $L 2>&1 || echo "Yelda yok" >> $L
           t 20 say -v Samantha -o en.aiff "Sarah needs to prepare the slides by Friday. Tom will call the client tomorrow at three." >> $L 2>&1 || echo "Samantha yok" >> $L
           for l in tr en; do t 20 afconvert -f m4af -d aac@24000 -c 1 -b 48000 $l.aiff $l.m4a >> $L 2>&1 || true; done; ls -la >> $L
           t 150 swiftc main.swift -o deneme >> $L 2>&1 || true; date >> $L

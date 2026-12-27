@@ -94,11 +94,12 @@ public class SozAnalizModule: Module {
   }
 
   private func transcribeOld(_ url: URL, _ loc: Locale) async throws -> [Seg] {
+    // Önce dil: cihazda çalışmayacaksa kullanıcıya boşuna izin sorulmaz
+    guard let rec = SFSpeechRecognizer(locale: loc), rec.supportsOnDeviceRecognition else { throw SozException("dil") }
     let ok: Bool = await withCheckedContinuation { c in
       SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) }
     }
     guard ok else { throw SozException("izin") }
-    guard let rec = SFSpeechRecognizer(locale: loc), rec.supportsOnDeviceRecognition else { throw SozException("dil") }
     let total = try await AVURLAsset(url: url).load(.duration).seconds
     let req = SFSpeechURLRecognitionRequest(url: url)
     req.requiresOnDeviceRecognition = true
