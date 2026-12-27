@@ -26,6 +26,9 @@ const ID = 'com.gizra35.sozdenise';
 const have = (await api('GET', `/bundleIds?filter[identifier]=${ID}&limit=50`)).data.find((x) => x.attributes.identifier === ID);
 if (have) console.log('Zaten var:', ID);
 else { await api('POST', '/bundleIds', { data: { type: 'bundleIds', attributes: { identifier: ID, name: 'Sozden Ise', platform: 'IOS' } } }); console.log('Kaydedildi:', ID); }
+const WID = ID + '.widgets';
+if (!(await api('GET', `/bundleIds?filter[identifier]=${WID}&limit=50`)).data.some((x) => x.attributes.identifier === WID)) await api('POST', '/bundleIds', { data: { type: 'bundleIds', attributes: { identifier: WID, name: 'Sozden Ise Widget', platform: 'IOS' } } });
+console.log('Düğme kimliği hazır:', WID);
 const apps = await api('GET', `/apps?filter[bundleId]=${ID}`);
 console.log('Uygulama kaydı:', apps.data.map((x) => x.id).join(',') || 'yok');
 

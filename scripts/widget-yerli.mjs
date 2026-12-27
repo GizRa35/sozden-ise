@@ -45,3 +45,14 @@ if (start >= 0 && tgt > start) {
   fs.writeFileSync(podfile, pod);
   console.log('Podfile: widget hedefinden React Native çıkarıldı');
 } else throw new Error('Podfile içinde ExpoWidgetsTarget bloğu bulunamadı');
+
+// Düğme uygulamayla veri paylaşmaz: App Group yetkisini kaldır (Apple'da ayrıca kayıt ister, imzayı durdurur)
+for (const d of fs.readdirSync(path.join(root, 'ios'))) {
+  const full = path.join(root, 'ios', d);
+  if (!fs.statSync(full).isDirectory() || d === 'Pods') continue;
+  for (const f of fs.readdirSync(full).filter((x) => x.endsWith('.entitlements'))) {
+    const file = path.join(full, f);
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\s*<key>com\.apple\.security\.application-groups<\/key>\s*<array>[\s\S]*?<\/array>/, ''));
+    console.log('yetkiler:', d + '/' + f, /application-groups/.test(fs.readFileSync(file, 'utf8')) ? 'HATA' : 'temiz');
+  }
+}
