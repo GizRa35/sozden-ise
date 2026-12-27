@@ -1,0 +1,74 @@
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'ExpoWidgetsTarget' from project 'SozdenIse')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'SozdenIse' from project 'SozdenIse')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: No profiles for 'com.gizra35.sozdenise.widgets' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.sozdenise.widgets'. (in target 'ExpoWidgetsTarget' from project 'SozdenIse')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: No profiles for 'com.gizra35.sozdenise' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.sozdenise'. (in target 'SozdenIse' from project 'SozdenIse')
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 6843a983bf4dd22342f5706a43a6a90d
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/SozdenIse-drsopippmqmwgddbbqyvxftjlzcy/Build/Intermediates.noindex/ArchiveIntermediates/SozdenIse/IntermediateBuildFilesPath/XCBuildData/6843a983bf4dd22342f5706a43a6a90d.xcbuilddata
+note: Run script build phase '[CP-User] [Expo] Switch ExpoFont XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoFont' from project 'Pods')
+note: Run script build phase '[CP-User] [RNCore] Replace React Native Core for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-Core-prebuilt' from project 'Pods')
+note: Run script build phase '[CP-User] Generate app.config for prebuilt Constants.manifest' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'EXConstants' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoModulesWorklets XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesWorklets' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoFileSystem XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoFileSystem' from project 'Pods')
+note: Run script build phase '[CP-User] [RN]Check FBReactNativeSpec' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-RCTFBReactNativeSpec' from project 'Pods')
+note: Run script build phase '[CP-User] Build ExpoWidgets Bundle' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoWidgets' from project 'Pods')
+note: Run script build phase '[CP-User] Prepare ExpoWidgets Resources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoWidgets' from project 'Pods')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'ExpoWidgetsTarget' from project 'SozdenIse')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: No profiles for 'com.gizra35.sozdenise.widgets' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.sozdenise.widgets'. (in target 'ExpoWidgetsTarget' from project 'SozdenIse')
+note: Run script build phase '[CP-User] [Hermes] Replace Hermes for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'hermes-engine' from project 'Pods')
+note: Run script build phase '[CP-User] Build ExpoModulesJSI xcframework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesJSI' from project 'Pods')
+note: Run script build phase '[CP-User] [RNDeps] Replace React Native Dependencies for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ReactNativeDependencies' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoModulesCore XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesCore' from project 'Pods')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'SozdenIse' from project 'SozdenIse')
+/Users/runner/work/sozden-ise/sozden-ise/ios/SozdenIse.xcodeproj: error: No profiles for 'com.gizra35.sozdenise' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.sozdenise'. (in target 'SozdenIse' from project 'SozdenIse')
+note: Run script build phase 'Bundle React Native code and images' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'SozdenIse' from project 'SozdenIse')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'SozdenIse' from project 'SozdenIse')
+note: Run script build phase '[CP-User] [RNGoogleMobileAds] Configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'SozdenIse' from project 'SozdenIse')
+** ARCHIVE FAILED **
+
+
+The following build commands failed:
+	Archiving workspace SozdenIse with scheme SozdenIse
+(1 failure)
+--- geçici imza ile tekrar
+== SozdenIse.app
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>
+== ExpoWidgetsTarget.appex
+2026-12-27 20:05:07.379 xcodebuild[22994:65639] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/SozdenIse_2026-12-27_20-05-07.378.xcdistributionlogs".
+2026-12-27 20:05:42.451 xcodebuild[22994:65639] Starting upload
+2026-12-27 20:05:43.441 xcodebuild[22994:65842] Progress 0%: Making copy of ‘SozdenIse.ipa’…
+2026-12-27 20:05:43.442 xcodebuild[22994:65842] Progress 0%: Making copy of ‘SozdenIse.ipa’…
+2026-12-27 20:05:43.444 xcodebuild[22994:65842] Progress 0%: Preparing to upload ‘SozdenIse.ipa’…
+2026-12-27 20:06:36.000 xcodebuild[22994:66713] Progress 0%: Analyzing package…
+2026-12-27 20:06:37.963 xcodebuild[22994:66713] Progress 0%: Sending analysis to App Store Connect…
+2026-12-27 20:06:39.159 xcodebuild[22994:66713] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-27 20:06:40.417 xcodebuild[22994:66713] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-27 20:07:02.511 xcodebuild[22994:66724] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-27 20:07:03.984 xcodebuild[22994:66724] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-27 20:07:05.332 xcodebuild[22994:66724] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-27 20:07:20.796 xcodebuild[22994:66724] Progress 0%: Requesting upload instructions from App Store Connect…
+2026-12-27 20:07:21.831 xcodebuild[22994:66724] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-27 20:07:21.838 xcodebuild[22994:66724] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-27 20:07:21.839 xcodebuild[22994:66724] Progress 0%: Uploading to App Store Connect…
+2026-12-27 20:07:21.936 xcodebuild[22994:66724] Progress 24%: Uploading to App Store Connect…
+2026-12-27 20:07:21.936 xcodebuild[22994:66724] Progress 24%: Uploading to App Store Connect…
+2026-12-27 20:07:22.531 xcodebuild[22994:66724] Progress 24%: Completing upload…
+2026-12-27 20:07:23.658 xcodebuild[22994:66724] Progress 24%: Waiting for package to begin processing…
+2026-12-27 20:07:24.183 xcodebuild[22994:66724] Progress 24%: Uploaded package is processing.
+2026-12-27 20:07:24.190 xcodebuild[22994:66724] Progress 24%: Upload succeeded.
+warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the React.framework with the UUIDs [750954ED-F27D-34E1-ABFF-67B10949D730]. Ensure that the archive's dSYM folder includes a DWARF file for React.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the ReactNativeDependencies.framework with the UUIDs [76EBC8B2-984D-359D-B460-618AC9BC41C0]. Ensure that the archive's dSYM folder includes a DWARF file for ReactNativeDependencies.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the hermesvm.framework with the UUIDs [4FFF22FD-64C1-3133-AF6A-FB74C1DFFF6F]. Ensure that the archive's dSYM folder includes a DWARF file for hermesvm.framework with the expected UUIDs.
+
+Uploaded SozdenIse
+** EXPORT SUCCEEDED **
+
