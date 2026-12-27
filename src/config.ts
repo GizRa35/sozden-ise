@@ -4,8 +4,8 @@ export const SKU_LIFE = 'sozdenise_omur';
 export const SUB_SKUS = [SKU_MONTH, SKU_YEAR];
 export const ALL_SKUS = [...SUB_SKUS, SKU_LIFE];
 
-// AdMob birimleri açılınca buraya yazılır. Mağaza sürümü dışında her zaman Google'ın deneme reklamı gösterilir.
-const REAL = { rewarded: '', banner: '' };
+// Mağaza sürümü dışında her zaman Google'ın deneme reklamı gösterilir.
+const REAL = { rewarded: 'ca-app-pub-3152735988964853/6049361300', banner: 'ca-app-pub-3152735988964853/4927851322' };
 const TEST = { rewarded: 'ca-app-pub-3940256099942544/1712485313', banner: 'ca-app-pub-3940256099942544/2435281174' };
 const real = !__DEV__ && process.env.EXPO_PUBLIC_REKLAM === 'gercek';
 /** Mağaza sürümünde birim kimliği boşsa reklam hiç istenmez (deneme reklamı mağazaya çıkmaz) */
