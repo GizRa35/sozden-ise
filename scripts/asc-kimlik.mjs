@@ -39,3 +39,21 @@ if (APP) {
   const b = await api('GET', `/builds?filter[app]=${APP}&limit=5`);
   console.log('Paketler:', b.data.map((x) => `${x.attributes.version} ${x.attributes.processingState}`).join(', ') || 'yok');
 }
+
+// TestFlight: yalnızca hesap sahibinin bulunduğu iç deneme grubu. E-posta günlüğe yazılmaz.
+if (APP) {
+  try {
+    const groups = (await api('GET', `/apps/${APP}/betaGroups?limit=50`)).data;
+    let g = groups.find((x) => x.attributes.isInternalGroup);
+    g ??= (await api('POST', '/betaGroups', { data: { type: 'betaGroups', attributes: { name: 'Gizem', isInternalGroup: true, hasAccessToAllBuilds: true }, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
+    const me = (await api('GET', '/users?limit=100')).data.find((u) => u.attributes.roles?.includes('ACCOUNT_HOLDER'));
+    if (!me) throw new Error('hesap sahibi bulunamadı');
+    const inside = (await api('GET', `/betaGroups/${g.id}/betaTesters?limit=50`)).data;
+    if (!inside.some((t) => t.attributes.email === me.attributes.username)) {
+      const have = (await api('GET', `/betaTesters?filter[email]=${encodeURIComponent(me.attributes.username)}&limit=5`)).data[0];
+      if (have) await api('POST', `/betaGroups/${g.id}/relationships/betaTesters`, { data: [{ type: 'betaTesters', id: have.id }] });
+      else await api('POST', '/betaTesters', { data: { type: 'betaTesters', attributes: { email: me.attributes.username, firstName: me.attributes.firstName, lastName: me.attributes.lastName }, relationships: { betaGroups: { data: [{ type: 'betaGroups', id: g.id }] } } } });
+    }
+    console.log('Deneme grubu hazır, kişi sayısı:', (await api('GET', `/betaGroups/${g.id}/betaTesters?limit=50`)).data.length);
+  } catch (e) { console.log('Deneme grubu olmadı:', e.message.replace(/[\w.+-]+@[\w.-]+/g, '***').slice(0, 500)); }
+}
