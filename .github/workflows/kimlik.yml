@@ -1,0 +1,35 @@
+# Uygulama kimliğini Apple'a kaydeder.
+name: Uygulama kimliği
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['kimlik']
+
+permissions:
+  contents: write
+
+jobs:
+  kimlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+      EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Apple anahtarı
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+          node scripts/asc-find-key.mjs
+      - name: Kimliği kaydet
+        run: node scripts/asc-kimlik.mjs 2>&1 | tee kimlik.log; exit ${PIPESTATUS[0]}
+      - name: Anahtarı sil ve sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"; bash scripts/sonuc-gonder.sh kimlik "${{ job.status }}"
