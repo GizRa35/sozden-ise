@@ -25,7 +25,7 @@ jobs:
           ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
         run: |
           printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
-          node scripts/asc-find-key.mjs
+          node scripts/asc-find-key.mjs 2>&1 | tee anahtar.log; exit ${PIPESTATUS[0]}
       - name: Kimliği kaydet
         run: node scripts/asc-kimlik.mjs 2>&1 | tee kimlik.log; exit ${PIPESTATUS[0]}
       - name: Anahtarı sil ve sonucu sakla

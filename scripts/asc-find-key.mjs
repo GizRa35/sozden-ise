@@ -1,5 +1,5 @@
 // GitHub'daki ASC_API_KEY_P8 hangi Apple anahtarına aitse onu bulur (Key ID'ler denenir).
-// Bulunan Key ID'yi sonraki adımlara (GITHUB_ENV) ve eas.json'a yazar.
+// Bulunan Key ID'yi sonraki adımlara (GITHUB_ENV) yazar.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
@@ -24,6 +24,6 @@ for (const kid of CANDIDATES) {
 if (!found) throw new Error("GitHub'daki ASC_API_KEY_P8 bilinen hiçbir Apple anahtarıyla eşleşmedi.");
 console.log('Kullanılacak Apple anahtarı:', found);
 if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, `EXPO_ASC_KEY_ID=${found}\n`);
-const e = JSON.parse(fs.readFileSync('eas.json', 'utf8'));
-e.submit.production.ios.ascApiKeyId = found;
-fs.writeFileSync('eas.json', JSON.stringify(e, null, 2));
+
+
+
