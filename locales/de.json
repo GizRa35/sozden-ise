@@ -7,6 +7,7 @@
     "NSCalendarsWriteOnlyAccessUsageDescription": "Ausgewählte Aufgaben kommen in deinen Kalender. Andere Termine sieht die App nicht.",
     "NSRemindersUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen.",
     "NSRemindersFullAccessUsageDescription": "Ausgewählte Aufgaben kommen in Erinnerungen.",
-    "NSPhotoLibraryUsageDescription": "Sözden İşe verwendet deine Fotos nicht. Gefragt wird nur, wenn du selbst ein Bild teilen möchtest."
+    "NSPhotoLibraryUsageDescription": "Sözden İşe verwendet deine Fotos nicht. Gefragt wird nur, wenn du selbst ein Bild teilen möchtest.",
+    "NSCalendarsFullAccessUsageDescription": "Wenn du Besprechungserinnerungen einschaltest, prüft die App auf dem iPhone, wann deine Besprechungen beginnen. Termine werden nicht gesendet."
   }
 }

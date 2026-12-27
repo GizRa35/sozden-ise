@@ -7,6 +7,7 @@
     "NSCalendarsWriteOnlyAccessUsageDescription": "Les tâches choisies sont ajoutées à ton calendrier. L’app ne voit pas tes autres événements.",
     "NSRemindersUsageDescription": "Les tâches choisies sont ajoutées aux Rappels.",
     "NSRemindersFullAccessUsageDescription": "Les tâches choisies sont ajoutées aux Rappels.",
-    "NSPhotoLibraryUsageDescription": "Sözden İşe n’utilise pas tes photos. Demandé seulement si tu choisis de partager une image."
+    "NSPhotoLibraryUsageDescription": "Sözden İşe n’utilise pas tes photos. Demandé seulement si tu choisis de partager une image.",
+    "NSCalendarsFullAccessUsageDescription": "Si tu actives les rappels de réunion, l’app regarde sur ton iPhone quand elles commencent. Tes événements ne sont pas envoyés."
   }
 }

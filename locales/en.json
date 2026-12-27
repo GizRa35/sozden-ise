@@ -7,6 +7,7 @@
     "NSCalendarsWriteOnlyAccessUsageDescription": "Tasks you choose are added to your calendar. The app cannot see your other events.",
     "NSRemindersUsageDescription": "Tasks you choose are added to your Reminders.",
     "NSRemindersFullAccessUsageDescription": "Tasks you choose are added to your Reminders.",
-    "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image."
+    "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image.",
+    "NSCalendarsFullAccessUsageDescription": "If you turn on meeting reminders, the app checks on your phone when your meetings start. Your events are not sent anywhere."
   }
 }

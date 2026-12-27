@@ -20,12 +20,12 @@ export type Rec = {
 };
 export type State = {
   recs: Rec[]; tasks: Task[]; people: Person[];
-  speech: Lang; smart: boolean; target: 'calendar' | 'reminders'; notify: boolean;
+  speech: Lang; smart: boolean; target: 'calendar' | 'reminders'; notify: boolean; meet: boolean; meetAsked: boolean;
   month: string; used: number; bonus: number;
   purchasedCache: boolean; onboarded: boolean; askedReview: boolean;
 };
 const DEFAULTS: State = {
-  recs: [], tasks: [], people: [], speech: lang, smart: true, target: 'calendar', notify: true,
+  recs: [], tasks: [], people: [], speech: lang, smart: true, target: 'calendar', notify: true, meet: false, meetAsked: false,
   month: '', used: 0, bonus: 0, purchasedCache: false, onboarded: false, askedReview: false,
 };
 const KEY = 'sozdenise-v1';

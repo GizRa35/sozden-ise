@@ -18,10 +18,10 @@ const OPT: RecordingOptions = {
 };
 const BARS = 44;
 
-export function Recorder({ visible, onClose, onDone }: { visible: boolean; onClose: () => void; onDone: (rec: Rec) => void }) {
-  return visible ? <Inner onClose={onClose} onDone={onDone} /> : null;
+export function Recorder({ visible, name, onClose, onDone }: { visible: boolean; name?: string; onClose: () => void; onDone: (rec: Rec) => void }) {
+  return visible ? <Inner name={name} onClose={onClose} onDone={onDone} /> : null;
 }
-function Inner({ onClose, onDone }: { onClose: () => void; onDone: (rec: Rec) => void }) {
+function Inner({ name, onClose, onDone }: { name?: string; onClose: () => void; onDone: (rec: Rec) => void }) {
   const rec = useAudioRecorder(OPT);
   const s = useAudioRecorderState(rec, 90);
   const [phase, setPhase] = useState<'start' | 'on' | 'paused' | 'saving' | 'denied'>('start');
@@ -64,7 +64,7 @@ function Inner({ onClose, onDone }: { onClose: () => void; onDone: (rec: Rec) =>
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       const id = uid();
       const at = started.current;
-      const r: Rec = { id, title: L(`Kayıt, ${fmtDay(at)} ${fmtTime(at)}`, `Recording, ${fmtDay(at)} ${fmtTime(at)}`, `Aufnahme, ${fmtDay(at)} ${fmtTime(at)}`, `Grabación, ${fmtDay(at)} ${fmtTime(at)}`, `Enregistrement, ${fmtDay(at)} ${fmtTime(at)}`), createdAt: at, duration: len.current / 1000, file: rec.uri ? keepAudio(rec.uri, id) : null, lang: getState().speech, status: 'waiting', text: '', marks: [], smart: false };
+      const r: Rec = { id, title: name || L(`Kayıt, ${fmtDay(at)} ${fmtTime(at)}`, `Recording, ${fmtDay(at)} ${fmtTime(at)}`, `Aufnahme, ${fmtDay(at)} ${fmtTime(at)}`, `Grabación, ${fmtDay(at)} ${fmtTime(at)}`, `Enregistrement, ${fmtDay(at)} ${fmtTime(at)}`), createdAt: at, duration: len.current / 1000, file: rec.uri ? keepAudio(rec.uri, id) : null, lang: getState().speech, status: 'waiting', text: '', marks: [], smart: false };
       setState((x) => ({ recs: [r, ...x.recs] }));
       cheer();
       onDone(r);
@@ -72,7 +72,7 @@ function Inner({ onClose, onDone }: { onClose: () => void; onDone: (rec: Rec) =>
       Alert.alert(L('Kayıt saklanamadı', 'The recording couldn’t be saved', 'Aufnahme konnte nicht gesichert werden', 'No se pudo guardar la grabación', 'L’enregistrement n’a pas pu être conservé'), L('Telefonda boş yer olduğundan emin ol.', 'Check that your phone has free space.', 'Prüfe den freien Speicher.', 'Comprueba el espacio libre.', 'Vérifie l’espace libre.'));
       onClose();
     }
-  }, [rec, onDone, onClose]);
+  }, [rec, name, onDone, onClose]);
   const drop = () => {
     const go = async () => { try { await rec.stop(); } catch {} setAudioModeAsync({ allowsRecording: false }).catch(() => {}); onClose(); };
     if (phase === 'denied' || len.current < 2000 || Platform.OS === 'web') return void go();

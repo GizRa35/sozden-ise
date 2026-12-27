@@ -1,0 +1,61 @@
+import SwiftUI
+import WidgetKit
+
+private func say(_ tr: String, _ en: String, _ de: String, _ es: String, _ fr: String) -> String {
+  switch Locale.preferredLanguages.first?.prefix(2) {
+  case "tr": return tr
+  case "de": return de
+  case "es": return es
+  case "fr": return fr
+  default: return en
+  }
+}
+
+struct SozEntry: TimelineEntry { let date: Date }
+
+struct SozProvider: TimelineProvider {
+  func placeholder(in context: Context) -> SozEntry { SozEntry(date: .now) }
+  func getSnapshot(in context: Context, completion: @escaping (SozEntry) -> Void) { completion(SozEntry(date: .now)) }
+  func getTimeline(in context: Context, completion: @escaping (Timeline<SozEntry>) -> Void) { completion(Timeline(entries: [SozEntry(date: .now)], policy: .never)) }
+}
+
+struct SozView: View {
+  @Environment(\.widgetFamily) var family
+  private let ink = Color(red: 0.102, green: 0.122, blue: 0.239)
+  private let pen = Color(red: 1, green: 0.878, blue: 0.29)
+  private var start: String { say("Kaydı başlat", "Start recording", "Aufnahme starten", "Empezar a grabar", "Enregistrer") }
+
+  var body: some View {
+    content
+      .widgetURL(URL(string: "sozdenise://kaydet"))
+      .accessibilityLabel(start)
+  }
+
+  @ViewBuilder private var content: some View {
+    switch family {
+    case .accessoryCircular:
+      ground(ZStack { AccessoryWidgetBackground(); Image(systemName: "mic.fill").font(.system(size: 24, weight: .semibold)) }, .clear)
+    case .accessoryRectangular:
+      ground(HStack(spacing: 8) { Image(systemName: "mic.fill").font(.title2); Text(start).font(.headline).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity, alignment: .leading), .clear)
+    default:
+      ground(VStack(alignment: .leading) {
+        Image(systemName: "mic.fill").font(.system(size: 26, weight: .bold)).foregroundColor(ink).frame(width: 54, height: 54).background(pen).clipShape(RoundedRectangle(cornerRadius: 14))
+        Spacer()
+        Text(start).font(.system(size: 19, weight: .heavy)).foregroundColor(.white).minimumScaleFactor(0.7)
+      }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading), ink)
+    }
+  }
+
+  @ViewBuilder private func ground<V: View>(_ v: V, _ c: Color) -> some View {
+    if #available(iOSApplicationExtension 17.0, *) { v.containerBackground(c, for: .widget) } else { v.padding(family == .systemSmall ? 14 : 0).background(c) }
+  }
+}
+
+struct SozKaydet: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: "SozKaydet", provider: SozProvider()) { _ in SozView() }
+      .configurationDisplayName(say("Kaydı başlat", "Start recording", "Aufnahme starten", "Empezar a grabar", "Enregistrer"))
+      .description(say("Tek dokunuşla toplantı kaydı.", "Record a meeting with one tap.", "Besprechung mit einem Tipp aufnehmen.", "Graba una reunión con un toque.", "Enregistre une réunion en un geste."))
+      .supportedFamilies([.accessoryCircular, .accessoryRectangular, .systemSmall])
+  }
+}

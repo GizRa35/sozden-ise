@@ -17,7 +17,12 @@ SESLİ NOTTAN GÖREV LİSTESİ
 • Görevi, yapacak kişiyi ve son tarihi bulur
 • "Yarın saat 3'te", "haftaya salı", "ay sonuna kadar" gibi sözleri tarihe çevirir
 • Görevin hangi cümleden çıktığını metinde renkle işaretler
-• Hazır ses dosyasını ya da yapıştırdığın metni de çözer
+• Paylaş menüsünden Zoom kaydı, ses dosyası ya da yapıştırdığın metni de çözer
+
+KAYDI UNUTMA
+• Takvimindeki toplantı başlarken bildirim gelir, dokununca kayıt başlar
+• Zoom, Teams ve Google Meet toplantılarını tanır
+• Kilit ekranına tek dokunuşluk kayıt düğmesi ekle
 
 GÖREV DAĞITIMI
 • Her kişinin görevleri ayrı listede
@@ -58,7 +63,12 @@ FROM VOICE NOTES TO A TASK LIST
 • Finds the task, the person and the deadline
 • Turns "tomorrow at 3 pm" or "next Tuesday" into a real date
 • Highlights the sentence each task came from
-• Works with audio files and pasted text too
+• Works with Zoom recordings, audio files and pasted text too
+
+NEVER FORGET TO RECORD
+• Get a notification when a meeting in your calendar starts, tap it to record
+• Recognises Zoom, Teams and Google Meet meetings
+• Add a one-tap record button to your Lock Screen
 
 SHARE THE WORK
 • A separate list for each person
@@ -95,6 +105,8 @@ Aus „Anna muss bis Freitag die Präsentation vorbereiten“ wird: Die Präsent
 • Markiert den Satz im Transkript
 • Fügt Aufgaben zu Kalender oder Erinnerungen hinzu
 • Schickt jeder Person ihre eigene Liste
+• Erinnert zu Beginn von Zoom-, Teams- und Meet-Terminen im Kalender ans Aufnehmen
+• Aufnahmeknopf für den Sperrbildschirm
 • Funktioniert auch mit Audiodateien und Text
 
 Aufnahme und Analyse laufen auf dem iPhone. Kein Konto, kein Audio auf einem Server.
@@ -120,6 +132,8 @@ De «Laura tiene que preparar la presentación para el viernes» sale: Preparar 
 • Marca la frase en la transcripción
 • Añade las tareas a Calendario o Recordatorios
 • Envía a cada persona su propia lista
+• Te avisa al empezar las reuniones de Zoom, Teams y Meet de tu calendario
+• Botón de grabar en la pantalla de bloqueo
 • También funciona con archivos de audio y texto
 
 La grabación y el análisis se hacen en el iPhone. Sin cuenta y sin enviar audio a un servidor.
@@ -145,6 +159,8 @@ A['fr']=('fr-FR','Sözden İşe: Notes Vocales','Réunion, Tâches et Rappels','
 • Surligne la phrase dans la transcription
 • Ajoute les tâches au Calendrier ou aux Rappels
 • Envoie à chacun sa propre liste
+• Te prévient au début des réunions Zoom, Teams et Meet de ton calendrier
+• Bouton d’enregistrement sur l’écran verrouillé
 • Fonctionne aussi avec un fichier audio ou un texte
 
 L’enregistrement et l’analyse se font sur l’iPhone. Sans compte, aucun audio envoyé à un serveur.

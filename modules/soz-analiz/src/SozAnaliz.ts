@@ -8,6 +8,7 @@ type Native = {
   status(locale: string): Promise<{ speech: SpeechState; ai: AiState }>;
   transcribe(uri: string, locale: string): Promise<RawSegment[]>;
   cancel(): void;
+  toAudio(uri: string): Promise<string>;
   extract(text: string, locale: string, language: string, people: string[]): Promise<RawTask[]>;
   addListener(name: 'onProgress', cb: (e: { progress: number; stage: 'model' | 'text' }) => void): EventSubscription;
 };

@@ -1,24 +1,30 @@
 import * as Clipboard from 'expo-clipboard';
 import * as DocumentPicker from 'expo-document-picker';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { FREE_PER_MONTH } from './config';
-import { keepAudio } from './files';
+import { addFile } from './addFile';
+import { enableMeetings } from './calendar';
 import { clock, fmtDay, L } from './i18n';
 import { Icon } from './icons';
 import { usePurchased } from './premium';
 import { sampleRec } from './sample';
 import { leftOf, penOf, setState, getState, uid, useStore, type Rec } from './store';
 import { C, F } from './theme';
-import { Btn, Page, T, tap } from './ui';
+import { Btn, Card, Page, T, tap } from './ui';
 
+export async function meetingsOn() {
+  const ok = await enableMeetings().catch(() => false);
+  if (!ok) Alert.alert(L('İzin gerekiyor', 'Permission needed', 'Berechtigung nötig', 'Se necesita permiso', 'Autorisation requise'), L('Ayarlardan takvim ve bildirim iznini aç.', 'Turn on calendar and notification access in Settings.', 'Erlaube Kalender und Mitteilungen in den Einstellungen.', 'Activa el calendario y los avisos en Ajustes.', 'Autorise le calendrier et les notifications dans Réglages.'), [{ text: L('Vazgeç', 'Cancel', 'Abbrechen', 'Cancelar', 'Annuler') }, { text: L('Ayarlar', 'Settings', 'Einstellungen', 'Ajustes', 'Réglages'), onPress: () => Linking.openSettings() }]);
+}
 export function HomeTab({ onRecord, onOpen, onPro }: { onRecord: () => void; onOpen: (id: string) => void; onPro: () => void }) {
   const recs = useStore((s) => s.recs);
   const tasks = useStore((s) => s.tasks);
   const people = useStore((s) => s.people);
   const left = useStore(leftOf);
   const pro = usePurchased();
+  const ask = useStore((s) => !s.meet && !s.meetAsked);
   const [text, setText] = useState<string | null>(null);
   const make = (p: Partial<Rec>) => {
     const r: Rec = { id: uid(), title: '', createdAt: Date.now(), duration: 0, file: null, lang: getState().speech, status: 'waiting', text: '', marks: [], smart: false, ...p };
@@ -26,10 +32,12 @@ export function HomeTab({ onRecord, onOpen, onPro }: { onRecord: () => void; onO
     onOpen(r.id);
   };
   const pickFile = async () => {
-    const r = await DocumentPicker.getDocumentAsync({ type: 'audio/*', copyToCacheDirectory: true });
-    if (r.canceled || !r.assets[0]) return;
-    const id = uid();
-    make({ id, title: r.assets[0].name.replace(/\.\w+$/, ''), file: keepAudio(r.assets[0].uri, id) });
+    try {
+      const r = await DocumentPicker.getDocumentAsync({ type: ['audio/*', 'video/mp4', 'video/quicktime'], copyToCacheDirectory: true });
+      if (!r.canceled && r.assets[0]) onOpen(await addFile(r.assets[0].uri, r.assets[0].name));
+    } catch {
+      Alert.alert(L('Bu dosyadan ses alınamadı', 'No audio could be read from this file', 'Aus dieser Datei konnte kein Ton gelesen werden', 'No se pudo leer el audio de este archivo', 'Impossible de lire l’audio de ce fichier'));
+    }
   };
   return (
     <View style={{ gap: 26 }}>
@@ -45,6 +53,16 @@ export function HomeTab({ onRecord, onOpen, onPro }: { onRecord: () => void; onO
         <Pressable onPress={() => { tap(); onPro(); }} accessibilityRole="button" style={{ marginTop: -10 }}>
           <T kind="small" style={{ textAlign: 'center' }}>{left > 0 ? L(`Bu ay ${left} ücretsiz analiz hakkın var.`, `You have ${left} free analyses this month.`, `Diesen Monat hast du ${left} kostenlose Analysen.`, `Te quedan ${left} análisis gratis este mes.`, `Il te reste ${left} analyses gratuites ce mois-ci.`) : L(`Bu ayki ${FREE_PER_MONTH} ücretsiz analiz bitti.`, `Your ${FREE_PER_MONTH} free analyses this month are used.`, `Deine ${FREE_PER_MONTH} kostenlosen Analysen sind verbraucht.`, `Ya usaste los ${FREE_PER_MONTH} análisis gratis del mes.`, `Tes ${FREE_PER_MONTH} analyses gratuites du mois sont utilisées.`)}{' '}<Text style={{ fontFamily: F.bold, color: C.ink, textDecorationLine: 'underline' }}>{L('Sınırsız yap', 'Go unlimited', 'Unbegrenzt', 'Sin límite', 'Illimité')}</Text></T>
         </Pressable>
+      ) : null}
+      {ask ? (
+        <Card style={{ gap: 12 }}>
+          <T kind="bold">{L('Toplantı başlarken hatırlatayım mı?', 'Remind you when a meeting starts?', 'Erinnern, wenn eine Besprechung beginnt?', '¿Te aviso cuando empiece una reunión?', 'Te prévenir quand une réunion commence ?')}</T>
+          <T kind="small">{L('Takvimindeki toplantı saatinde bildirim gelir, dokununca kayıt başlar. Zoom, Teams ve Meet toplantılarını tanır.', 'You get a notification at the meeting time, and one tap starts recording. It recognises Zoom, Teams and Meet meetings.', 'Zur Besprechungszeit kommt eine Mitteilung, ein Tipp startet die Aufnahme. Erkennt Zoom, Teams und Meet.', 'Recibes un aviso a la hora de la reunión y con un toque empiezas a grabar. Reconoce Zoom, Teams y Meet.', 'Une notification arrive à l’heure de la réunion, un geste lance l’enregistrement. Reconnaît Zoom, Teams et Meet.')}</T>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <Btn label={L('Hatırlat', 'Remind me', 'Erinnern', 'Avísame', 'Me prévenir')} style={{ flex: 1 }} onPress={() => meetingsOn()} />
+            <Btn kind="light" label={L('Gerek yok', 'No thanks', 'Nein danke', 'No, gracias', 'Non merci')} style={{ flex: 1, backgroundColor: C.paper }} onPress={() => setState({ meetAsked: true })} />
+          </View>
+        </Card>
       ) : null}
       <View style={{ gap: 10 }}>
         <T kind="h">{L('Kayıtlar', 'Recordings', 'Aufnahmen', 'Grabaciones', 'Enregistrements')}</T>

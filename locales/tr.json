@@ -7,6 +7,7 @@
     "NSCalendarsWriteOnlyAccessUsageDescription": "Seçtiğin görevler takvimine eklenir. Uygulama diğer etkinliklerini göremez.",
     "NSRemindersUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir.",
     "NSRemindersFullAccessUsageDescription": "Seçtiğin görevler Anımsatıcılar'a eklenir.",
-    "NSPhotoLibraryUsageDescription": "Sözden İşe fotoğraflarını kullanmaz. Bu izin yalnızca bir görsel paylaşmayı seçersen sorulur."
+    "NSPhotoLibraryUsageDescription": "Sözden İşe fotoğraflarını kullanmaz. Bu izin yalnızca bir görsel paylaşmayı seçersen sorulur.",
+    "NSCalendarsFullAccessUsageDescription": "Toplantı hatırlatmasını açarsan, takvimindeki toplantıların saatine telefonunda bakılır. Etkinliklerin hiçbir yere gönderilmez."
   }
 }

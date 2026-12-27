@@ -3,7 +3,8 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { L } from './i18n';
-import { getState, patchTask, type Task } from './store';
+import { pickMeetings } from './engine/meetings';
+import { getState, patchTask, setState, type Task } from './store';
 
 const web = Platform.OS === 'web';
 if (!web) Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }) });
@@ -49,11 +50,13 @@ const note = (t: Task, recs: { id: string; title: string }[]) => `“${t.quote}�
 export async function planNotifs(ask = true): Promise<boolean> {
   if (web) return false;
   let ok = (await Notifications.getPermissionsAsync()).granted;
-  if (!ok && ask && getState().notify) ok = (await Notifications.requestPermissionsAsync()).granted;
+  if (!ok && ask) ok = (await Notifications.requestPermissionsAsync()).granted;
   await Notifications.cancelAllScheduledNotificationsAsync();
-  if (!ok || !getState().notify) return ok;
-  // iPhone en çok 64 bildirim planlar
-  const list = getState().tasks.filter((t) => !t.done && t.due && t.due > Date.now()).sort((a, b) => a.due! - b.due!).slice(0, 60);
+  if (!ok) return false;
+  if (getState().meet) await planMeetings().catch(() => {});
+  if (!getState().notify) return true;
+  // iPhone en çok 64 bildirim planlar: 40 görev, 20 toplantı
+  const list = getState().tasks.filter((t) => !t.done && t.due && t.due > Date.now()).sort((a, b) => a.due! - b.due!).slice(0, 40);
   for (const t of list) {
     await Notifications.scheduleNotificationAsync({
       content: { title: label(t), body: whoName(t) ? L('Bugün bitmesi konuşulmuştu.', 'This was due today.', 'Das war für heute geplant.', 'Se acordó para hoy.', 'C’était prévu pour aujourd’hui.') : L('Zamanı geldi.', 'It’s time.', 'Es ist so weit.', 'Es la hora.', 'C’est l’heure.'), sound: true, data: { recId: t.recId } },
@@ -62,9 +65,28 @@ export async function planNotifs(ask = true): Promise<boolean> {
   }
   return true;
 }
-export function onOpenTask(cb: (recId: string) => void) {
+/** Takvimdeki toplantılar başlarken "kaydı başlat" bildirimi. Takvim yalnızca telefonda okunur. */
+async function planMeetings() {
+  const from = new Date();
+  const cals = await Calendar.getCalendars(Calendar.EntityTypes.EVENT);
+  const events = await Calendar.listEvents(cals, from, new Date(from.getTime() + 14 * 86400000));
+  for (const m of pickMeetings(events.map((e) => ({ title: e.title, notes: e.notes, location: e.location, url: e.url, allDay: e.allDay, start: new Date(e.startDate as string | Date).getTime() })), from.getTime())) {
+    await Notifications.scheduleNotificationAsync({
+      content: { title: L(`Başlıyor: ${m.title}`, `Starting: ${m.title}`, `Beginnt: ${m.title}`, `Empieza: ${m.title}`, `Ça commence : ${m.title}`), body: L('Dokun, kayıt başlasın.', 'Tap to start recording.', 'Tippe, um aufzunehmen.', 'Toca para empezar a grabar.', 'Touche pour enregistrer.'), sound: true, interruptionLevel: 'active', data: { record: m.title } },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(m.start) },
+    });
+  }
+}
+/** Toplantı hatırlatmasını açar; izin verilmezse false döner */
+export async function enableMeetings(): Promise<boolean> {
+  if (web) return false;
+  if (!(await Calendar.requestCalendarPermissions(false)).granted) return false;
+  setState({ meet: true, meetAsked: true });
+  return planNotifs(true);
+}
+export function onOpenTask(cb: (recId: string) => void, onRecord: (title: string) => void) {
   if (web) return () => {};
-  const h = (r: Notifications.NotificationResponse | null) => { const id = (r?.notification.request.content.data as { recId?: string } | undefined)?.recId; if (id) cb(id); };
+  const h = (r: Notifications.NotificationResponse | null) => { const d = r?.notification.request.content.data as { recId?: string; record?: string } | undefined; if (d?.record) onRecord(d.record); else if (d && 'recId' in d) cb(d.recId ?? ''); };
   h(Notifications.getLastNotificationResponse());
   Notifications.clearLastNotificationResponse();
   const s = Notifications.addNotificationResponseReceivedListener(h);

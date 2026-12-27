@@ -39,7 +39,21 @@
           "fr"
         ],
         "NSSpeechRecognitionUsageDescription": "Speech is turned into text on your phone to find the tasks in it. It is not sent anywhere.",
-        "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image."
+        "NSPhotoLibraryUsageDescription": "Sözden İşe does not use your photos. This is only asked if you choose to share an image.",
+        "NSCalendarsFullAccessUsageDescription": "If you turn on meeting reminders, the app checks on your phone when your meetings start. Your events are not sent anywhere.",
+        "LSSupportsOpeningDocumentsInPlace": false,
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "Audio",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "public.audio",
+              "public.mpeg-4",
+              "com.apple.quicktime-movie"
+            ]
+          }
+        ]
       }
     },
     "web": {
@@ -90,7 +104,29 @@
           "delayAppMeasurementInit": true
         }
       ],
-      "expo-iap"
+      "expo-iap",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.gizra35.sozdenise.widgets",
+          "groupIdentifier": "group.com.gizra35.sozdenise",
+          "enablePushNotifications": false,
+          "widgets": [
+            {
+              "name": "SozKaydet",
+              "displayName": "Kaydı başlat",
+              "description": "Tek dokunuşla toplantı kaydı.",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "systemSmall"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     ]
   }
 }

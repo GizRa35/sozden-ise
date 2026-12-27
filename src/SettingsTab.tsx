@@ -8,6 +8,7 @@ import { PRIVACY_URL, SUPPORT_EMAIL, TERMS_URL } from './config';
 import { LANGS } from './engine/text';
 import { dropAudio } from './files';
 import { L, LANG_NAMES } from './i18n';
+import { meetingsOn } from './HomeTab';
 import { restore, usePurchased } from './premium';
 import { getState, setState, useStore } from './store';
 import { Btn, Card, Chip, Row, T, Toggle } from './ui';
@@ -37,6 +38,7 @@ export function SettingsTab({ onPro }: { onPro: () => void }) {
       </View>
       <Card style={{ paddingVertical: 6 }}>
         <Row title={L('Akıllı ayıklama', 'Smart detection', 'Intelligente Erkennung', 'Detección inteligente', 'Détection intelligente')} sub={ai || undefined} right={dev?.ai === 'ready' ? <Toggle value={s.smart} onChange={(smart) => setState({ smart })} label={L('Akıllı ayıklama', 'Smart detection', 'Intelligente Erkennung', 'Detección inteligente', 'Détection intelligente')} /> : <View />} />
+        <Row title={L('Toplantı başlarken hatırlat', 'Remind me when a meeting starts', 'Bei Besprechungsbeginn erinnern', 'Avisar al empezar una reunión', 'Prévenir au début des réunions')} sub={L('Takvimine telefonunda bakılır. Kilit ekranına “Kaydı başlat” düğmesi de ekleyebilirsin.', 'Your calendar is checked on your phone. You can also add a “Start recording” button to the Lock Screen.', 'Dein Kalender wird auf dem iPhone geprüft. Auch als Knopf auf dem Sperrbildschirm.', 'Tu calendario se mira en el teléfono. También puedes añadir un botón a la pantalla de bloqueo.', 'Ton calendrier est lu sur l’iPhone. Tu peux aussi ajouter un bouton à l’écran verrouillé.')} right={<Toggle value={s.meet} label={L('Toplantı hatırlatması', 'Meeting reminders', 'Besprechungserinnerung', 'Avisos de reunión', 'Rappels de réunion')} onChange={(v) => { if (v) meetingsOn(); else { setState({ meet: false, meetAsked: true }); planNotifs(false).catch(() => {}); } }} />} />
         <Row title={L('Zamanı gelince bildir', 'Notify when due', 'Bei Fälligkeit erinnern', 'Avisar cuando toque', 'Prévenir à l’échéance')} right={<Toggle value={s.notify} label={L('Bildirimler', 'Notifications', 'Mitteilungen', 'Avisos', 'Notifications')} onChange={(notify) => { setState({ notify }); planNotifs(notify).catch(() => {}); }} />} />
       </Card>
       <View style={{ gap: 10 }}>

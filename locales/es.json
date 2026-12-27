@@ -7,6 +7,7 @@
     "NSCalendarsWriteOnlyAccessUsageDescription": "Las tareas que elijas se añaden a tu calendario. La app no ve tus otros eventos.",
     "NSRemindersUsageDescription": "Las tareas que elijas se añaden a Recordatorios.",
     "NSRemindersFullAccessUsageDescription": "Las tareas que elijas se añaden a Recordatorios.",
-    "NSPhotoLibraryUsageDescription": "Sözden İşe no usa tus fotos. Solo se pide si decides compartir una imagen."
+    "NSPhotoLibraryUsageDescription": "Sözden İşe no usa tus fotos. Solo se pide si decides compartir una imagen.",
+    "NSCalendarsFullAccessUsageDescription": "Si activas los avisos de reunión, la app mira en tu teléfono cuándo empiezan. Tus eventos no se envían a ningún sitio."
   }
 }

@@ -40,6 +40,17 @@ public class SozAnalizModule: Module {
       self.oldTask?.cancel()
     }
 
+    // Görüntü dosyasından (Zoom kaydı gibi) yalnızca sesi çıkarır
+    AsyncFunction("toAudio") { (uri: URL) async throws -> String in
+      guard let x = AVAssetExportSession(asset: AVURLAsset(url: uri), presetName: AVAssetExportPresetAppleM4A) else { throw SozException("ses yok") }
+      let out = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
+      x.outputURL = out
+      x.outputFileType = .m4a
+      await x.export()
+      guard x.status == .completed else { throw SozException(x.error?.localizedDescription ?? "ses yok") }
+      return out.absoluteString
+    }
+
     AsyncFunction("extract") { (text: String, locale: String, language: String, people: [String]) async throws -> [[String: String]] in
       #if canImport(FoundationModels)
       if #available(iOS 26.0, *) {
