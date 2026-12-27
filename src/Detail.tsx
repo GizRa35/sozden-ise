@@ -83,6 +83,7 @@ function Inner({ rec, onClose, onLimit }: { rec: Rec; onClose: () => void; onLim
         {!mine && rec.status === 'error' ? (
           <View style={{ gap: 14 }}>
             <T>{ERR(rec.error)}</T>
+            {rec.error === 'genel' && rec.why ? <T kind="small">{rec.why}</T> : null}
             <Btn label={L('Yeniden dene', 'Try again', 'Erneut versuchen', 'Reintentar', 'Réessayer')} onPress={run} />
             <TextInput value={paste} onChangeText={setPaste} multiline placeholder={L('Ya da konuşmanın metnini buraya yapıştır', 'Or paste the text here', 'Oder Text hier einfügen', 'O pega el texto aquí', 'Ou colle le texte ici')} placeholderTextColor={C.ink2} style={{ minHeight: 110, backgroundColor: C.card, borderRadius: 14, padding: 14, fontFamily: F.body, fontSize: 16, color: C.ink, textAlignVertical: 'top' }} />
             {paste.trim() ? <Btn kind="pen" label={L('Bu metinden görev çıkar', 'Find tasks in this text', 'Aufgaben in diesem Text finden', 'Sacar tareas de este texto', 'Trouver les tâches')} onPress={() => { patchRec(rec.id, { text: paste.trim(), marks: [] }); run(); }} /> : null}

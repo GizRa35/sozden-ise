@@ -27,7 +27,10 @@ public class SozAnalizModule: Module {
           let r = try await self.transcribe(uri, Locale(identifier: locale))
           promise.resolve(r.map { $0.dict })
         } catch {
-          promise.reject(SozException(error is CancellationError ? "iptal" : error.localizedDescription))
+          // Neden kaybolmasın: kendi hatamızın metni ya da Apple'ın hata kodu
+          let n = error as NSError
+          let why = (error as? SozException)?.reason ?? "\(n.domain) \(n.code): \(n.localizedDescription)"
+          promise.reject(SozException(Task.isCancelled || error is CancellationError ? "iptal" : why))
         }
       }
     }
@@ -65,6 +68,7 @@ public class SozAnalizModule: Module {
   }
 
   private func transcribe(_ url: URL, _ loc: Locale) async throws -> [Seg] {
+    var first: Error?
     if #available(iOS 26.0, *), await NewSpeech.supports(loc) {
       do {
         let r = try await NewSpeech.run(url, loc) { p, s in self.progress(p, s) }
@@ -72,9 +76,10 @@ public class SozAnalizModule: Module {
       } catch {
         if Task.isCancelled { throw CancellationError() }
         // Yeni yöntem çalışmazsa eski cihaz içi tanımaya geç
+        first = error
       }
     }
-    return try await transcribeOld(url, loc)
+    do { return try await transcribeOld(url, loc) } catch { throw first ?? error }
   }
 
   private func transcribeOld(_ url: URL, _ loc: Locale) async throws -> [Seg] {
@@ -150,28 +155,43 @@ private final class OldBox: @unchecked Sendable {
 
 @available(iOS 26.0, *)
 enum NewSpeech {
+  /// supportedLocale(equivalentTo:) listede olmayan diller için de değer döndürebiliyor; asıl liste supportedLocales'tir.
+  private static func match(_ loc: Locale, _ list: [Locale]) -> Locale? {
+    let id = loc.identifier(.bcp47)
+    return list.first { $0.identifier(.bcp47) == id }
+      ?? list.first { $0.language.languageCode == loc.language.languageCode }
+  }
+
   static func supports(_ loc: Locale) async -> Bool {
-    if SpeechTranscriber.isAvailable, await SpeechTranscriber.supportedLocale(equivalentTo: loc) != nil { return true }
-    return await DictationTranscriber.supportedLocale(equivalentTo: loc) != nil
+    if SpeechTranscriber.isAvailable, match(loc, await SpeechTranscriber.supportedLocales) != nil { return true }
+    return match(loc, await DictationTranscriber.supportedLocales) != nil
   }
 
   static func run(_ url: URL, _ loc: Locale, progress: @escaping @Sendable (Double, String) -> Void) async throws -> [Seg] {
-    let file = try AVAudioFile(forReading: url)
-    let total = Double(file.length) / file.processingFormat.sampleRate
-    if SpeechTranscriber.isAvailable, let l = await SpeechTranscriber.supportedLocale(equivalentTo: loc) {
-      let t = SpeechTranscriber(locale: l, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
-      try await install([t], progress)
-      let reader = Task {
-        var out: [Seg] = []
-        for try await r in t.results {
-          out += split(r.text, r.range)
-          progress((out.last?.end ?? 0) / max(total, 1), "text")
+    let info = try AVAudioFile(forReading: url)
+    let total = Double(info.length) / info.processingFormat.sampleRate
+    var first: Error?
+    if SpeechTranscriber.isAvailable, let l = match(loc, await SpeechTranscriber.supportedLocales) {
+      do {
+        let t = SpeechTranscriber(locale: l, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
+        try await install([t], progress)
+        let reader = Task {
+          var out: [Seg] = []
+          for try await r in t.results {
+            out += split(r.text, r.range)
+            progress((out.last?.end ?? 0) / max(total, 1), "text")
+          }
+          return out
         }
-        return out
+        let r = try await analyze(try AVAudioFile(forReading: url), [t], reader)
+        if !r.isEmpty { return r }
+      } catch {
+        if Task.isCancelled { throw CancellationError() }
+        first = error
       }
-      return try await analyze(file, [t], reader)
     }
-    guard let l = await DictationTranscriber.supportedLocale(equivalentTo: loc) else { throw SozException("dil") }
+    // Türkçe dahil çoğu dil: klavye diktesinin kullandığı motor
+    guard let l = match(loc, await DictationTranscriber.supportedLocales) else { throw first ?? SozException("dil") }
     let t = DictationTranscriber(locale: l, contentHints: [], transcriptionOptions: [.punctuation], reportingOptions: [], attributeOptions: [.audioTimeRange])
     try await install([t], progress)
     let reader = Task {
@@ -182,7 +202,7 @@ enum NewSpeech {
       }
       return out
     }
-    return try await analyze(file, [t], reader)
+    return try await analyze(try AVAudioFile(forReading: url), [t], reader)
   }
 
   private static func install(_ m: [any SpeechModule], _ progress: @escaping @Sendable (Double, String) -> Void) async throws {

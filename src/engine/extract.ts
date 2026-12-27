@@ -171,12 +171,40 @@ export function cleanTitle(s: string, lang: Lang): string {
 }
 const cut = (s: string, spans: [number, number][]) => [...spans].sort((a, b) => b[0] - a[0]).reduce((x, [a, b]) => x.slice(0, a) + ' ' + x.slice(b), s);
 
+/** Dikte motoru Türkçede nokta koymaz: cümleler çekimli fiilden sonra bölünür */
+const TR_START = /^(?:ben|biz|sen|siz|o|bir|ayrıca|sonra|ama|bu|şimdi|tamam|peki|evet|lütfen|geçen|yarın|bugün|haftaya)$/;
+const TR_PAST = /(?:[dt][ıiuü](?:k|m|l[ae]r)?|yor(?:um|uz|l[ae]r)?|m[ıiuü]ş(?:t[ıiuü])?)$/;
+const TR_PAST_NOT = /^(?:şimdi|kendi|yedi|hadi|haydi|adı|tadı|yurdu|ordu|kedi|cumartesi|altı|gümüş|yemiş|kadı|artı|eksi|üstü|altındı)$/;
+const TR_TAIL = /^(?:m[ıiuü]|m[ıiuü]s[ıiuü]n(?:[ıiuü]z)?|lazım|gerek\S*|diye|ki|değil|mi|zaman|kadar|için|gibi|artık|lütfen|tamam|hemen|bence)$/;
+export function splitUnpunctuated(s: string, known: string[] = []): { text: string; start: number }[] {
+  const tk = tokenize(s, 'tr');
+  if (tk.length < 7) return [{ text: s, start: 0 }];
+  const kn = new Set(known.map((k) => lower(k, 'tr')));
+  const pts = [0];
+  let since = 0;
+  for (let i = 0; i < tk.length - 2; i++) {
+    since++;
+    const w = tk[i].w; const nx = tk[i + 1];
+    if (since < 2 || TR_TAIL.test(nx.w)) continue;
+    const start = TR_START.test(nx.w) || /^\p{Lu}/u.test(nx.raw) || kn.has(nx.base) || (NAMES.tr.has(nx.base) && !NOT_NAMES.has(nx.base));
+    const v = trVerb(w, true);
+    const need = TR_NEED.test(w) || /^m[ıiuü]s[ıiuü]n(?:[ıiuü]z)?$/.test(w);
+    if (need || (start && STEMS.has(w)) || (v && (v.strong || start)) || (start && TR_PAST.test(w) && w.length > 3 && !TR_PAST_NOT.test(w))) { pts.push(nx.start); since = 0; }
+  }
+  // Fiili olmayan son parça öncekine aittir: "göndermesi lazım, 15 Ocak'a kadar"
+  const verb = (a: number, b: number) => tk.some((t) => t.start >= a && t.start < b && (/^(?:olacak|olur|var|yok)$/.test(t.w) || trVerb(t.w, true) || TR_NEED.test(t.w) || STEMS.has(t.w) || (TR_PAST.test(t.w) && t.w.length > 3 && !TR_PAST_NOT.test(t.w)) || /^m[ıiuü]s[ıiuü]n/.test(t.w)));
+  const keep = pts.filter((p, i) => i === 0 || verb(p, pts[i + 1] ?? s.length));
+  keep.push(s.length);
+  return keep.slice(0, -1).map((p, i) => ({ text: s.slice(p, keep[i + 1]).trimEnd(), start: p }));
+}
+
 /** Kurallarla görev ayıklama: her iPhone'da, internetsiz çalışır. */
 export function extractTasks(text: string, lang: Lang, known: string[] = [], now = new Date(), marks: { pos: number; at: number }[] = []): Extracted[] {
   const out: Extracted[] = [];
   for (const sen of sentences(text, marks)) {
     // Virgülle bağlanan iki ayrı iş: "Ayşe raporu yazsın, Mehmet de müşteriyi arasın"
-    for (const part of splitClauses(sen.text, lang)) {
+    const pieces = lang === 'tr' ? splitUnpunctuated(sen.text, known).flatMap((u) => splitClauses(u.text, lang).map((c) => ({ text: c.text, start: c.start + u.start }))) : splitClauses(sen.text, lang);
+    for (const part of pieces) {
       const s = part.text;
       if (NOT_TASK[lang].test(s)) continue;
       const tk = tokenize(s, lang);
@@ -220,7 +248,7 @@ export function extractTasks(text: string, lang: Lang, known: string[] = [], now
       const title = cleanTitle(body, lang);
       if (title.length < 3) continue;
       const w: Who = person ? { kind: 'name', name: person.name } : who === 'me' || (hasMe && who !== 'you' && who !== 'they') ? { kind: 'me' } : null;
-      out.push({ title, who: w, due: when?.due ?? null, hasTime: !!when?.hasTime, quote: s, pos: sen.start + part.start, at: sen.at });
+      out.push({ title, who: w, due: when?.due ?? null, hasTime: !!when?.hasTime, quote: s, pos: sen.start + part.start, at: marks.filter((m) => m.pos <= sen.start + part.start).pop()?.at ?? sen.at });
     }
   }
   return dedupe(out, lang);

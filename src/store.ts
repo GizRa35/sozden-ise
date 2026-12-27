@@ -15,7 +15,7 @@ export type Task = {
 };
 export type Rec = {
   id: string; title: string; createdAt: number; duration: number; file: string | null; // belge klasörüne göre dosya adı
-  lang: Lang; status: 'waiting' | 'working' | 'done' | 'error'; error?: string;
+  lang: Lang; status: 'waiting' | 'working' | 'done' | 'error'; error?: string; why?: string;
   text: string; marks: { pos: number; at: number }[]; smart: boolean; sample?: boolean;
 };
 export type State = {

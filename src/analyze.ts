@@ -72,7 +72,7 @@ export async function analyze(id: string): Promise<Outcome> {
     return 'ok';
   } catch (e) {
     const m = String((e as Error)?.message ?? e);
-    patchRec(id, { status: 'error', error: /izin/.test(m) ? 'izin' : /\bdil\b/.test(m) ? 'dil' : /bos|No speech/i.test(m) ? 'bos' : /iptal|cancel/i.test(m) ? 'iptal' : 'genel' });
+    patchRec(id, { status: 'error', error: /izin/.test(m) ? 'izin' : /\bdil\b/.test(m) ? 'dil' : /bos|No speech/i.test(m) ? 'bos' : /iptal|cancel/i.test(m) ? 'iptal' : 'genel', why: m.replace(/^.*Caused by:\s*/s, '').replace(/^→\s*/, '').slice(0, 220) });
     return 'error';
   } finally {
     sub?.remove();
