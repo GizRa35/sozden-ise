@@ -24,12 +24,12 @@ function token() {
   return `${h}.${c}.${b64u(s)}`;
 }
 async function api(method, path, data) {
-  const r = await fetch('https://api.appstoreconnect.apple.com/v1' + path, {
+  const r = await fetch('https://api.appstoreconnect.apple.com' + (path.startsWith('/v2/') ? '' : '/v1') + path, {
     method, headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' },
     body: data ? JSON.stringify(data) : undefined,
   });
   const t = await r.text();
-  if (!r.ok) throw new Error(`${method} ${path} -> ${r.status}: ${t.slice(0, 800)}`);
+  if (!r.ok) throw new Error(`${method} ${path} -> ${r.status}: ${t.slice(0, 2500)}`);
   return t ? JSON.parse(t) : {};
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -133,32 +133,42 @@ if (!SUBMIT) {
   process.exit(0);
 }
 
-// 5a) Henüz incelenmemiş uygulama içi ürünleri (Premium) bu sürümle birlikte gönder
-try {
-  const iaps = await api('GET', `/apps/${APP_ID}/inAppPurchasesV2?limit=50`);
-  for (const p of iaps.data) {
-    if (p.attributes.state === 'READY_TO_SUBMIT') {
-      await api('POST', '/inAppPurchaseSubmissions', { data: { type: 'inAppPurchaseSubmissions',
-        relationships: { inAppPurchaseV2: { data: { type: 'inAppPurchases', id: p.id } } } } });
-      console.log(`Uygulama içi ürün incelemeye eklendi: ${p.attributes.productId} ✅`);
-    } else console.log(`Uygulama içi ürün: ${p.attributes.productId} (durum: ${p.attributes.state})`);
-  }
-} catch (e) {
-  console.log('Uygulama içi ürün eklenemedi: ' + String(e).slice(0, 1200));
+// 5) Sürüm + abonelik grubu + abonelikler + ömür boyu ürün TEK gönderimde gider. Biri bile eksikse GÖNDERİLMEZ.
+const taslak = (list, ad) => {
+  const v = list.data.find((x) => ['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW'].includes(x.attributes.state));
+  console.log(`${ad}: ${list.data.map((x) => x.attributes.state).join(', ') || 'sürüm yok'}`);
+  if (!v) throw new Error(`${ad} için gönderilecek taslak yok`);
+  return v.id;
+};
+const parcalar = [['Uygulama sürümü', 'appStoreVersion', 'appStoreVersions', ver.id]];
+for (const g of (await api('GET', `/apps/${APP_ID}/subscriptionGroups`)).data) {
+  parcalar.push(['Abonelik grubu', 'subscriptionGroupVersion', 'subscriptionGroupVersions', taslak(await api('GET', `/subscriptionGroups/${g.id}/versions`), 'Abonelik grubu')]);
+  for (const x of (await api('GET', `/subscriptionGroups/${g.id}/subscriptions`)).data)
+    parcalar.push([x.attributes.productId, 'subscriptionVersion', 'subscriptionVersions', taslak(await api('GET', `/subscriptions/${x.id}/versions`), x.attributes.productId)]);
 }
-const open = await api('GET', `/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`);
-let sub = open.data[0];
-if (!sub) {
-  sub = (await api('POST', '/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' },
-    relationships: { app: { data: { type: 'apps', id: APP_ID } } } } })).data;
+for (const x of (await api('GET', `/apps/${APP_ID}/inAppPurchasesV2?limit=50`)).data)
+  parcalar.push([x.attributes.productId, 'inAppPurchaseVersion', 'inAppPurchaseVersions', taslak(await api('GET', `/v2/inAppPurchases/${x.id}/versions`), x.attributes.productId)]);
+if (parcalar.length !== 5) throw new Error(`5 parça bekleniyordu, ${parcalar.length} bulundu; gönderilmedi`);
+
+const acik = await api('GET', `/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`);
+const sub = acik.data[0] ?? (await api('POST', '/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' },
+  relationships: { app: { data: { type: 'apps', id: APP_ID } } } } })).data;
+const INC = parcalar.map((x) => x[1]).filter((x, i, a) => a.indexOf(x) === i).join(',');
+const icindekiler = async () => (await api('GET', `/reviewSubmissions/${sub.id}/items?include=${INC}&limit=50`)).data
+  .flatMap((it) => Object.values(it.relationships ?? {}).map((r) => r?.data?.id).filter(Boolean));
+let var_ = await icindekiler();
+for (const [ad, rel, type, id] of parcalar) {
+  if (var_.includes(id)) { console.log(`Zaten gönderimde: ${ad}`); continue; }
+  try {
+    await api('POST', '/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: {
+      reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, [rel]: { data: { type, id } } } } });
+    console.log(`Gönderime eklendi: ${ad} ✅`);
+  } catch (e) { console.log(`EKLENEMEDİ ${ad}: ` + String(e).slice(0, 1800)); }
 }
-try {
-  await api('POST', '/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems',
-    relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } },
-      appStoreVersion: { data: { type: 'appStoreVersions', id: ver.id } } } } });
-} catch (e) {
-  console.log('Sürüm gönderime eklenemedi: ' + String(e).slice(0, 1500));
-  if (!/already/i.test(String(e))) throw e;
-}
+var_ = await icindekiler();
+const eksik = parcalar.filter((x) => !var_.includes(x[3])).map((x) => x[0]);
+if (eksik.length) { console.log('GÖNDERİLMEDİ, gönderimde eksik: ' + eksik.join(', ')); process.exit(1); }
 await api('PATCH', `/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } });
+console.log(`Gönderim durumu: ${(await api('GET', `/reviewSubmissions/${sub.id}`)).data.attributes.state}`);
+console.log(`Sürüm durumu: ${(await api('GET', `/appStoreVersions/${ver.id}`)).data.attributes.appStoreState}`);
 console.log(`Sürüm ${VERSION} Apple incelemesine gönderildi ✅`);
