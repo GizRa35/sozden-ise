@@ -40,20 +40,18 @@ if (APP) {
   console.log('Paketler:', b.data.map((x) => `${x.attributes.version} ${x.attributes.processingState}`).join(', ') || 'yok');
 }
 
-// TestFlight: yalnızca hesap sahibinin bulunduğu iç deneme grubu. E-posta günlüğe yazılmaz.
+// İnceleme bilgileri: telefon numarası Vâris kaydından alınır, günlüğe ya da depoya yazılmaz
 if (APP) {
   try {
-    const groups = (await api('GET', `/apps/${APP}/betaGroups?limit=50`)).data;
-    let g = groups.find((x) => x.attributes.isInternalGroup);
-    g ??= (await api('POST', '/betaGroups', { data: { type: 'betaGroups', attributes: { name: 'Gizem', isInternalGroup: true, hasAccessToAllBuilds: true }, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
-    const me = (await api('GET', '/users?limit=100')).data.find((u) => u.attributes.roles?.includes('ACCOUNT_HOLDER'));
-    if (!me) throw new Error('hesap sahibi bulunamadı');
-    const inside = (await api('GET', `/betaGroups/${g.id}/betaTesters?limit=50`)).data;
-    if (!inside.some((t) => t.attributes.email === me.attributes.username)) {
-      const have = (await api('GET', `/betaTesters?filter[email]=${encodeURIComponent(me.attributes.username)}&limit=5`)).data[0];
-      if (have) await api('POST', `/betaGroups/${g.id}/relationships/betaTesters`, { data: [{ type: 'betaTesters', id: have.id }] });
-      else await api('POST', '/betaTesters', { data: { type: 'betaTesters', attributes: { email: me.attributes.username, firstName: me.attributes.firstName, lastName: me.attributes.lastName }, relationships: { betaGroups: { data: [{ type: 'betaGroups', id: g.id }] } } } });
-    }
-    console.log('Deneme grubu hazır, kişi sayısı:', (await api('GET', `/betaGroups/${g.id}/betaTesters?limit=50`)).data.length);
-  } catch (e) { console.log('Deneme grubu olmadı:', e.message.replace(/[\w.+-]+@[\w.-]+/g, '***').slice(0, 500)); }
+    const ver = async (id) => (await api('GET', `/apps/${id}/appStoreVersions?filter[platform]=IOS&limit=5`)).data[0];
+    const detail = async (v) => (await api('GET', `/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({}))).data;
+    const phone = (await detail(await ver('6852527137')))?.attributes?.contactPhone;
+    if (!phone) throw new Error('Vâris kaydında numara yok');
+    const v = await ver(APP);
+    const attributes = { ...JSON.parse(fs.readFileSync('store/appstore-tr.json', 'utf8')).review, contactPhone: phone };
+    const cur = await detail(v);
+    if (cur) await api('PATCH', `/appStoreReviewDetails/${cur.id}`, { data: { type: 'appStoreReviewDetails', id: cur.id, attributes } });
+    else await api('POST', '/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+    console.log('İnceleme bilgileri: tamam, telefon', (await detail(v)).attributes.contactPhone ? 'var' : 'yok');
+  } catch (e) { console.log('İnceleme bilgileri olmadı:', e.message.replace(/\+?\d[\d ()-]{7,}/g, '***').slice(0, 300)); }
 }
