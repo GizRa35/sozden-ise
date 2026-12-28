@@ -55,6 +55,6 @@ if (APP) {
     const cur = await detail(v);
     if (cur) await api('PATCH', `/appStoreReviewDetails/${cur.id}`, { data: { type: 'appStoreReviewDetails', id: cur.id, attributes } });
     else await api('POST', '/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
-    console.log('İnceleme bilgileri: tamam, telefon', (await detail(v)).attributes.contactPhone ? 'var' : 'yok');
+    console.log('İnceleme bilgileri: tamam, telefon', (await detail(v)).attributes.contactPhone ? 'var' : 'yok', '| not uzunluğu', (await detail(v)).attributes.notes?.length);
   } catch (e) { console.log('İnceleme bilgileri olmadı:', e.message.replace(/\+?\d[\d ()-]{7,}/g, '***').slice(0, 300)); }
 }
