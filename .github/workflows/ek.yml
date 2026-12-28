@@ -1,0 +1,35 @@
+# Apple inceleme ekini yükler (dosya şifreli gelir).
+name: İnceleme eki
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ek']
+
+permissions:
+  contents: write
+
+jobs:
+  ek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+      EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Apple anahtarı
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+          node scripts/asc-find-key.mjs 2>&1 | tee anahtar.log; exit ${PIPESTATUS[0]}
+      - name: Eki yükle
+        run: node scripts/asc-ek.mjs 2>&1 | tee ek.log; exit ${PIPESTATUS[0]}
+      - name: Anahtarı sil ve sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"; bash scripts/sonuc-gonder.sh ek "${{ job.status }}"
