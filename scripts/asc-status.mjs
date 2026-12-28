@@ -29,6 +29,15 @@ async function api(method, path, data) {
   return t ? JSON.parse(t) : {};
 }
 
+const dene = async (ad, f) => { try { await f(); } catch (e) { console.log(`${ad}: HATA ${String(e).slice(0, 400)}`); } };
+console.log('=== İnceleme ===');
+await dene('Sürümler', async () => { for (const v of (await api('GET', `/apps/${APP_ID}/appStoreVersions?limit=5`)).data) console.log('Sürüm', v.attributes.versionString, v.attributes.appStoreState, v.attributes.appVersionState); });
+await dene('Gönderimler', async () => { for (const r of (await api('GET', `/reviewSubmissions?filter[app]=${APP_ID}&limit=10`)).data) {
+  console.log('Gönderim', r.id, r.attributes.state, r.attributes.submittedDate);
+  for (const it of (await api('GET', `/reviewSubmissions/${r.id}/items?limit=50`)).data) console.log('   parça', it.attributes.state, JSON.stringify(it.attributes));
+} });
+await dene('Ürünler', async () => { for (const g of (await api('GET', `/apps/${APP_ID}/subscriptionGroups`)).data) for (const x of (await api('GET', `/subscriptionGroups/${g.id}/subscriptions`)).data) console.log('Abonelik', x.attributes.productId, x.attributes.state);
+  for (const x of (await api('GET', `/apps/${APP_ID}/inAppPurchasesV2`)).data) console.log('Ürün', x.attributes.productId, x.attributes.state); });
 console.log('=== Son yapılar ===');
 const builds = await api('GET', `/builds?filter[app]=${APP_ID}&sort=-uploadedDate&limit=8&include=buildBetaDetail`);
 for (const b of builds.data) {
