@@ -1,0 +1,32 @@
+=== İnceleme ===
+Sürüm 1.0.0 REJECTED REJECTED
+Gönderim 7395fa18-61d8-4c52-88b5-ce981e3028f0 UNRESOLVED_ISSUES 2026-12-27T20:17:02.769Z
+   parça REJECTED {"state":"REJECTED"}
+   parça READY_FOR_REVIEW {"state":"READY_FOR_REVIEW"}
+   parça READY_FOR_REVIEW {"state":"READY_FOR_REVIEW"}
+   parça READY_FOR_REVIEW {"state":"READY_FOR_REVIEW"}
+   parça READY_FOR_REVIEW {"state":"READY_FOR_REVIEW"}
+Gönderim ef322a9c-e377-465c-bfe0-2768b2757b4a COMPLETE 2026-12-27T19:44:28.588Z
+   parça REMOVED {"state":"REMOVED"}
+   parça REMOVED {"state":"REMOVED"}
+   parça REMOVED {"state":"REMOVED"}
+   parça REMOVED {"state":"REMOVED"}
+   parça REMOVED {"state":"REMOVED"}
+Abonelik sozdenise_aylik READY_TO_SUBMIT
+Abonelik sozdenise_yillik READY_TO_SUBMIT
+Ürün sozdenise_omur READY_TO_SUBMIT
+=== Son yapılar ===
+Yapı 10 | 2026-12-27T12:08:34-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+Yapı 9 | 2026-12-27T11:25:32-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+Yapı 8 | 2026-12-27T08:34:59-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+Yapı 7 | 2026-12-27T07:30:47-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+Yapı 3 | 2026-12-27T05:40:00-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+Yapı 2 | 2026-12-27T03:52:12-08:00 |  | işlenme: VALID | dahili test: IN_BETA_TESTING | şifreleme beyanı: false
+
+=== App Store Connect kullanıcıları ===
+- ramazan.kaya1997@icloud.com | Ramazan Kaya | ADMIN
+- gizem_kiraz35@hotmail.com | Gizem Kiraz Kaya | ACCOUNT_HOLDER, ADMIN
+- o.kucukkaya@icloud.com | Ömer faruk Küçükkaya | APP_MANAGER, CUSTOMER_SUPPORT
+
+=== TestFlight grupları ===
+Grup: Gizem (dahili) → gizem_kiraz35@hotmail.com
