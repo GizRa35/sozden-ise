@@ -52,3 +52,17 @@ for (const b of builds.data) {
   console.log(`Yapı ${b.attributes.version} | ${b.attributes.uploadedDate} | işlenme: ${b.attributes.processingState} | dahili test: ${det?.attributes?.internalBuildState || '-'}`);
 }
 if (!builds.data.length) console.log('Henüz yapı yok');
+
+// İnceleme ekibi iletişim bilgileri: telefon Vâris kaydından alınır, günlüğe ya da depoya yazılmaz
+try {
+  const ver = async (id) => (await api('GET', `/apps/${id}/appStoreVersions?filter[platform]=IOS&limit=5`)).data[0];
+  const detail = async (v) => (await api('GET', `/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({}))).data;
+  const phone = (await detail(await ver('6852527137')))?.attributes?.contactPhone;
+  if (!phone) throw new Error('Vâris kaydında numara yok');
+  const v = await ver(APP_ID);
+  const attributes = { ...JSON.parse(fs.readFileSync('store/appstore-tr.json', 'utf8')).review, contactPhone: phone };
+  const cur = await detail(v);
+  if (cur) await api('PATCH', `/appStoreReviewDetails/${cur.id}`, { data: { type: 'appStoreReviewDetails', id: cur.id, attributes } });
+  else await api('POST', '/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+  console.log('İnceleme bilgileri: tamam, telefon', (await detail(v)).attributes.contactPhone ? 'var' : 'yok');
+} catch (e) { console.log('İnceleme bilgileri olmadı:', e.message.replace(/\+?\d[\d ()-]{7,}/g, '***').slice(0, 300)); }
