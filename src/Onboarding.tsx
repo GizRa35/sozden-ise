@@ -46,7 +46,7 @@ export function Onboarding() {
         <View style={{ gap: 12, alignSelf: 'stretch', marginTop: 10 }}>
           {[
             ['clock', L('Tek dokunuşla takma süreni tut', 'Track wear time with one tap', 'Tragezeit mit einem Tipp', 'Registra el uso con un toque', 'Note le port d’un geste', 'Registre o uso com um toque')],
-            ['bell', L('Plak çıkarık kalınca ve değişim gününde hatırlatma', 'Reminders when they’re out and on tray days', 'Erinnerung, wenn sie draußen sind', 'Avisos cuando están fuera y al cambiar', 'Rappels quand elles sont retirées', 'Lembretes quando estão fora e na troca')],
+            ['bell', L('Zamanında tak, zamanında değiştir', 'Put them in on time, switch on time', 'Rechtzeitig rein, rechtzeitig wechseln', 'Póntelas a tiempo, cámbialas a tiempo', 'Remets-les à temps, change-les à temps', 'Coloque na hora, troque na hora')],
             ['lock', L('Kilit ekranında canlı sayaç', 'Live timer on your Lock Screen', 'Live-Timer auf dem Sperrbildschirm', 'Contador en la pantalla bloqueada', 'Minuteur sur l’écran verrouillé', 'Cronômetro na tela bloqueada')],
             ['camera', L('Gülüş fotoğraflarıyla ilerlemeni gör', 'See your progress in smile photos', 'Fortschritt in Fotos sehen', 'Mira tu progreso en fotos', 'Vois tes progrès en photos', 'Veja seu progresso em fotos')],
           ].map(([i, t]) => (

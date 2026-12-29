@@ -6,7 +6,7 @@ export const ALL_SKUS = [...SUB_SKUS, SKU_LIFE];
 
 // Mağaza sürümü dışında her zaman Google'ın deneme reklamı gösterilir.
 // Gerçek birimler AdMob'da Smilo için açılınca buraya yazılır; boşken mağaza sürümünde reklam istenmez.
-const REAL = { rewarded: '', banner: '' };
+const REAL = { rewarded: 'ca-app-pub-3152735988964853/1004524973', banner: 'ca-app-pub-3152735988964853/4164828759' };
 const TEST = { rewarded: 'ca-app-pub-3940256099942544/1712485313', banner: 'ca-app-pub-3940256099942544/2435281174' };
 const real = !__DEV__ && process.env.EXPO_PUBLIC_REKLAM === 'gercek';
 export const REWARDED_ID = real ? REAL.rewarded : TEST.rewarded;
