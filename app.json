@@ -1,0 +1,111 @@
+{
+  "expo": {
+    "name": "Smilo",
+    "slug": "smilo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "smilo",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F2FAF6",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "locales": {
+      "tr": "./locales/tr.json",
+      "en": "./locales/en.json",
+      "de": "./locales/de.json",
+      "es": "./locales/es.json",
+      "fr": "./locales/fr.json",
+      "pt": "./locales/pt.json"
+    },
+    "ios": {
+      "bundleIdentifier": "com.gizra35.smilo",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "appleTeamId": "7K8SDL5G3Q",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "tr",
+          "en",
+          "de",
+          "es",
+          "fr",
+          "pt"
+        ],
+        "NSCameraUsageDescription": "Take smile photos to see your progress. Photos stay on your phone.",
+        "NSPhotoLibraryUsageDescription": "Choose smile photos to add to your diary. Photos stay on your phone."
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F2FAF6"
+        }
+      ],
+      "expo-localization",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#22B585"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take smile photos to see your progress. Photos stay on your phone.",
+          "photosPermission": "Choose smile photos to add to your diary. Photos stay on your phone.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "delayAppMeasurementInit": true
+        }
+      ],
+      "expo-iap",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.gizra35.smilo.widgets",
+          "groupIdentifier": "group.com.gizra35.smilo",
+          "enablePushNotifications": false,
+          "widgets": [
+            {
+              "name": "SmiloToggle",
+              "displayName": "Tak / Çıkar",
+              "description": "Plağını tek dokunuşla kaydet.",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "systemSmall"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}

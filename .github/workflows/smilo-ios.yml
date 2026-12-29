@@ -1,0 +1,30 @@
+# iPhone sürümünü paketleyip TestFlight'a yükler (asıl adımlar: ios-paket.yml).
+# GitHub'ın Mac'leri doluysa iş 15 dakikada düşer; hiç başlamadıysa sıradaki deneme devreye girer.
+name: Smilo TestFlight'a gönder
+
+on:
+  push:
+    branches: ['smilo-testflight', 'smilo-magaza-surumu']
+
+permissions:
+  contents: write
+
+jobs:
+  deneme1:
+    uses: ./.github/workflows/smilo-ios-paket.yml
+    secrets: inherit
+  deneme2:
+    needs: [deneme1]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/smilo-ios-paket.yml
+    secrets: inherit
+  deneme3:
+    needs: [deneme1, deneme2]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/smilo-ios-paket.yml
+    secrets: inherit
+  deneme4:
+    needs: [deneme1, deneme2, deneme3]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/smilo-ios-paket.yml
+    secrets: inherit

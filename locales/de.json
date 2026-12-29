@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Smilo",
+    "NSCameraUsageDescription": "Für Lächel-Fotos, um deinen Fortschritt zu sehen. Fotos bleiben auf deinem Handy.",
+    "NSPhotoLibraryUsageDescription": "Um Fotos zu deinem Tagebuch hinzuzufügen. Fotos bleiben auf deinem Handy."
+  }
+}

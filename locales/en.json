@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Smilo",
+    "NSCameraUsageDescription": "Take smile photos to see your progress. Photos stay on your phone.",
+    "NSPhotoLibraryUsageDescription": "Choose smile photos to add to your diary. Photos stay on your phone."
+  }
+}

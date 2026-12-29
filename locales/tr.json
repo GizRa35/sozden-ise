@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Smilo",
+    "NSCameraUsageDescription": "Gülüş fotoğraflarıyla ilerlemeni görmek için. Fotoğraflar telefonunda kalır.",
+    "NSPhotoLibraryUsageDescription": "Gülüş günlüğüne fotoğraf eklemek için. Fotoğraflar telefonunda kalır."
+  }
+}
