@@ -29,21 +29,21 @@ const soon = iso(now + 20 * 60e3), start = iso(now + 40 * 60e3);
 const TR_EN = { tr: null, en: null };
 
 const EVENTS = [
-  { kod: 'ninni', app: '6847113771', ref: 'Yilbasi 2027 - Sakin Uyku', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
+  { kod: 'ninni', link: 'ninni://yilbasi', app: '6847113771', ref: 'Yilbasi 2027 - Sakin Uyku', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
     when: [soon, start, '2027-01-02T09:00:00Z'],
     loc: { 'en-US': ["New Year's Eve Calm Sleep", 'White noise against midnight fireworks', 'If fireworks wake your baby at midnight, Ninni hears the crying and restarts the sound by itself.'],
            tr: ['Yılbaşı Gecesi Sakin Uyku', 'Havai fişek sesine karşı beyaz gürültü', 'Gece yarısı fişekler bebeği uyandırırsa Ninni ağlamayı duyar ve sesi kendiliğinden yeniden başlatır.'] } },
-  { kod: 'mola', app: '6845005833', ref: 'Yilbasi 2027 - Tukenmislik Testi', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
+  { kod: 'mola', link: 'mola://yilbasi', app: '6845005833', ref: 'Yilbasi 2027 - Tukenmislik Testi', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
     when: [soon, start, '2027-01-07T21:00:00Z'],
     loc: { 'en-US': ['Year-End Burnout Check', 'Check your mental battery before 2027', 'Take the test and see your sleep and calendar signals. If your battery is low, Mola gives you a short break.'],
            tr: ['Yıl Sonu Tükenmişlik Testi', 'Yeni yıla girmeden zihinsel şarjını ölç', 'Testi çöz, uyku ve takvim sinyallerine bak. Şarjın düşükse Mola sana yeni yıl öncesi kısa bir mola verir.'] } },
-  { kod: 'konus60', app: '6844568606', ref: 'Yilbasi 2027 - 60 Gun Ingilizce', badge: 'CHALLENGE', primary: 'tr', world: false,
+  { kod: 'konus60', link: 'konus60://yilbasi', app: '6844568606', ref: 'Yilbasi 2027 - 60 Gun Ingilizce', badge: 'CHALLENGE', primary: 'tr', world: false,
     when: [soon, '2026-12-31T21:00:00Z', '2027-01-31T20:00:00Z'],
     loc: { tr: ['Yeni Yıl: 60 Gün İngilizce', "1 Ocak'ta başla, her gün 20 dakika konuş", 'Yeni yıl hedefin İngilizce konuşmaksa ilk günü aç: 8 cümle dinle, sesli tekrar et, telefon seni dinlesin.'] } },
-  { kod: 'pazar', app: '6841845653', ref: 'Yilbasi 2027 - Hal Fiyatlari', badge: 'SPECIAL_EVENT', primary: 'tr', world: false,
+  { kod: 'pazar', link: 'pazarfiyati://yilbasi', app: '6841845653', ref: 'Yilbasi 2027 - Hal Fiyatlari', badge: 'SPECIAL_EVENT', primary: 'tr', world: false,
     when: [soon, start, '2027-01-01T21:00:00Z'],
     loc: { tr: ['Yılbaşı Sofrası Hal Fiyatları', 'Pazara çıkmadan sebze, meyve fiyatına bak', "Yılbaşı alışverişinden önce 11 şehrin hal fiyatlarını karşılaştır. Fiyatlar her sabah resmî bültenlerden gelir."] } },
-  { kod: 'liferadar', app: '6776658205', ref: 'Yilbasi 2027 - Afet Cantasi', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
+  { kod: 'liferadar', link: 'com.googleusercontent.apps.16315127325-49mq0837a3094bnacbclk575oqfsqkdn://yilbasi', app: '6776658205', ref: 'Yilbasi 2027 - Afet Cantasi', badge: 'SPECIAL_EVENT', primary: 'en-US', world: true,
     when: [soon, '2026-12-31T21:00:00Z', '2027-01-15T21:00:00Z'],
     loc: { 'en-US': ['New Year Emergency Kit Check', "See what's missing from your go-bag", "Start the year ready. Go through Life Radar's emergency kit list and tick off what you already have."],
            tr: ['Yeni Yıl Afet Çantası Kontrolü', 'Acil durum çantanda eksik var mı, bak', 'Yıl başında çantanı gözden geçir. Life Radar listesinde eksiklerini tek tek işaretle, hazır olduğunu gör.'] } },
@@ -86,11 +86,14 @@ for (const ev of EVENTS) {
   try {
     const existing = await api('GET', `/apps/${ev.app}/appEvents?limit=50`);
     let e = existing.data.find((x) => x.attributes.referenceName === ev.ref);
-    if (e) console.log('  zaten var:', e.id, e.attributes.eventState);
+    if (e) {
+      console.log('  zaten var:', e.id, e.attributes.eventState);
+      if (!e.attributes.deepLink) await api('PATCH', `/appEvents/${e.id}`, { data: { type: 'appEvents', id: e.id, attributes: { deepLink: ev.link } } });
+    }
     else {
       const territories = ev.world ? await appTerritories(ev.app) : ['TUR'];
       console.log('  ülke sayısı:', territories.length);
-      const attrs = { referenceName: ev.ref, badge: ev.badge, purchaseRequirement: 'NO_COST_ASSOCIATED', primaryLocale: ev.primary, priority: 'HIGH', purpose: 'APPROPRIATE_FOR_ALL_USERS',
+      const attrs = { referenceName: ev.ref, deepLink: ev.link, badge: ev.badge, purchaseRequirement: 'NO_COST_ASSOCIATED', primaryLocale: ev.primary, priority: 'HIGH', purpose: 'APPROPRIATE_FOR_ALL_USERS',
         territorySchedules: [{ territories, publishStart: ev.when[0], eventStart: ev.when[1], eventEnd: ev.when[2] }] };
       try {
         e = (await api('POST', '/appEvents', { data: { type: 'appEvents', attributes: attrs, relationships: { app: { data: { type: 'apps', id: ev.app } } } } })).data;
