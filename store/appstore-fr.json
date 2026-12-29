@@ -1,0 +1,22 @@
+{
+  "locale": "fr-FR",
+  "name": "Smilo: Gouttières Aligneurs",
+  "subtitle": "Suivi du port et contention",
+  "promotionalText": "Note le port de tes gouttières d’un geste, atteins 22 heures par jour et ne rate aucun changement.",
+  "keywords": "orthodontie,invisible,appareil,dentaire,dents,22,heures,rappel,changement,sourire,photo,minuteur",
+  "description": "Tu portes des gouttières ? Le traitement ne marche que si tu les portes 20 à 22 heures par jour. Smilo compte pour toi.\n\nUn geste quand tu les retires pour manger, un autre quand tu les remets. Smilo affiche le port du jour, te prévient si elles restent retirées trop longtemps et te rappelle le jour de la gouttière suivante.\n\n• Gros bouton mettre/retirer et anneau d’objectif quotidien\n• Minuteur en direct sur l’écran verrouillé et la Dynamic Island\n• Rappel après 15, 30, 45 ou 60 minutes\n• Rappel le jour du changement et chaque soir pour la contention\n• Gouttière 9 sur 24, date du changement, fin estimée\n• Graphique, moyenne sur 7 jours et série\n• Journal photo du sourire, comparaison avant/maintenant (Pro)\n• Rapport PDF pour ton orthodontiste (Pro)\n• Mode contention après le traitement\n\nPas de compte. Tes données et photos restent sur ton téléphone.\n\nSMILO PRO : sans pub, rapports PDF illimités, comparaison photo, graphique sur 30 jours, thèmes Nuit et Cerise. Mensuel, annuel ou paiement unique à vie.\n\nLes abonnements se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période. Gère-les dans les réglages de ton compte App Store.\n\nSmilo n’est pas un dispositif médical. Suis toujours l’avis de ton orthodontiste.\n\nAssistance : gizem_kiraz35@hotmail.com\nConditions d’utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "privacyPolicyUrl": "https://gizra35.github.io/foodlens-legal/smilo-gizlilik.html",
+  "supportUrl": "https://gizra35.github.io",
+  "marketingUrl": "https://gizra35.github.io",
+  "copyright": "2026 Gizem Kiraz Kaya",
+  "primaryCategory": "HEALTH_AND_FITNESS",
+  "secondaryCategory": "LIFESTYLE",
+  "territories": [],
+  "review": {
+    "contactFirstName": "Gizem",
+    "contactLastName": "Kiraz Kaya",
+    "contactEmail": "gizem_kiraz35@hotmail.com",
+    "demoAccountRequired": false,
+    "notes": "1. Purpose and audience\nSmilo helps people who wear clear aligners or a retainer log how long they wear them each day. Orthodontists usually ask for 20-22 hours a day, and most people lose track. The app is for teens and adults in orthodontic treatment and after it.\n\n2. How to use the main features\nNo login is needed.\n- On first launch tap Get started, choose Clear aligners, set your trays and tap \"Turn on reminders and start\".\n- On the Today tab tap \"Aligners out\" to start the out timer and \"Aligners in\" to stop it. While aligners are out, a Live Activity shows the timer on the Lock Screen.\n- Mark a tray change from the tray card when the day comes.\n- History shows daily wear time; Photos keeps smile photos; Settings has reminders, themes and Pro.\n- The Lock Screen widget \"In / Out\" opens the app and logs the change.\n\n3. External services\nApple StoreKit for purchases and Google AdMob for non-personalized ads in the free version. There is no server; all data stays on the device.\n\n4. Regional differences\nThe features are the same everywhere. Interface languages: English, Turkish, German, Spanish, French, Portuguese.\n\n5. Regulated industry\nSmilo is not a medical device and makes no medical claims. It is a self-logging tool and tells users to follow their orthodontist.\n\n6. In-App Purchases\nSmilo Pro removes ads and unlocks unlimited PDF reports, photo comparison, the 30-day chart and two extra themes. It is offered monthly, yearly or as a one-time lifetime purchase. Open Settings in the app and tap Smilo Pro."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "locale": "de-DE",
+  "name": "Smilo: Zahnschiene & Aligner",
+  "subtitle": "Tragezeit-Timer und Retainer",
+  "promotionalText": "Tragezeit mit einem Tipp erfassen, 22 Stunden am Tag schaffen und keinen Schienenwechsel verpassen.",
+  "keywords": "zahnspange,unsichtbar,kieferorthopädie,zähne,22,stunden,tracker,wechsel,erinnerung,lächeln,foto",
+  "description": "Trägst du Aligner? Die Behandlung wirkt nur, wenn du sie 20 bis 22 Stunden am Tag trägst. Smilo zählt für dich mit.\n\nEin Tipp beim Herausnehmen, ein Tipp beim Einsetzen. Smilo zeigt die heutige Tragezeit, erinnert dich, wenn die Schienen zu lange draußen sind, und sagt dir, wann die nächste Schiene dran ist.\n\n• Großer Rein/Raus-Knopf und Tagesziel-Ring\n• Live-Timer auf dem Sperrbildschirm und in der Dynamic Island\n• Erinnerung nach 15, 30, 45 oder 60 Minuten\n• Erinnerung am Wechseltag und abends für den Retainer\n• Schiene 9 von 24, Wechseldatum, voraussichtliches Ende\n• Diagramm, 7-Tage-Durchschnitt, Serie\n• Lächel-Fototagebuch, Vorher-jetzt-Vergleich (Pro)\n• PDF-Bericht für die Praxis (Pro)\n• Retainer-Modus nach der Behandlung\n\nKein Konto. Deine Daten und Fotos bleiben auf deinem Handy.\n\nSMILO PRO: keine Werbung, unbegrenzte PDF-Berichte, Fotovergleich, 30-Tage-Diagramm, Themen Nacht und Kirsche. Monatlich, jährlich oder einmalig für immer.\n\nAbos verlängern sich automatisch, wenn sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden. Verwalten und kündigen in den App-Store-Einstellungen.\n\nSmilo ist kein Medizinprodukt. Folge immer dem Rat deiner Praxis.\n\nSupport: gizem_kiraz35@hotmail.com\nNutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "privacyPolicyUrl": "https://gizra35.github.io/foodlens-legal/smilo-gizlilik.html",
+  "supportUrl": "https://gizra35.github.io",
+  "marketingUrl": "https://gizra35.github.io",
+  "copyright": "2026 Gizem Kiraz Kaya",
+  "primaryCategory": "HEALTH_AND_FITNESS",
+  "secondaryCategory": "LIFESTYLE",
+  "territories": [],
+  "review": {
+    "contactFirstName": "Gizem",
+    "contactLastName": "Kiraz Kaya",
+    "contactEmail": "gizem_kiraz35@hotmail.com",
+    "demoAccountRequired": false,
+    "notes": "1. Purpose and audience\nSmilo helps people who wear clear aligners or a retainer log how long they wear them each day. Orthodontists usually ask for 20-22 hours a day, and most people lose track. The app is for teens and adults in orthodontic treatment and after it.\n\n2. How to use the main features\nNo login is needed.\n- On first launch tap Get started, choose Clear aligners, set your trays and tap \"Turn on reminders and start\".\n- On the Today tab tap \"Aligners out\" to start the out timer and \"Aligners in\" to stop it. While aligners are out, a Live Activity shows the timer on the Lock Screen.\n- Mark a tray change from the tray card when the day comes.\n- History shows daily wear time; Photos keeps smile photos; Settings has reminders, themes and Pro.\n- The Lock Screen widget \"In / Out\" opens the app and logs the change.\n\n3. External services\nApple StoreKit for purchases and Google AdMob for non-personalized ads in the free version. There is no server; all data stays on the device.\n\n4. Regional differences\nThe features are the same everywhere. Interface languages: English, Turkish, German, Spanish, French, Portuguese.\n\n5. Regulated industry\nSmilo is not a medical device and makes no medical claims. It is a self-logging tool and tells users to follow their orthodontist.\n\n6. In-App Purchases\nSmilo Pro removes ads and unlocks unlimited PDF reports, photo comparison, the 30-day chart and two extra themes. It is offered monthly, yearly or as a one-time lifetime purchase. Open Settings in the app and tap Smilo Pro."
+  }
+}

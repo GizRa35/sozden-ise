@@ -1,0 +1,22 @@
+{
+  "locale": "en-US",
+  "name": "Smilo: Aligner & Retainer Log",
+  "subtitle": "Wear Timer & Tray Reminder",
+  "promotionalText": "Log aligner wear time with one tap, hit your 22 hours a day and never miss a tray change.",
+  "keywords": "invisible,braces,clear,orthodontic,teeth,straighten,tracker,22,hours,smile,photo,dental,ortho,night",
+  "description": "Wearing clear aligners? Your treatment only works if you wear them 20 to 22 hours a day. Smilo keeps the count for you.\n\nTap once when you take your aligners out to eat, and once when you put them back in. Smilo shows today's wear time, warns you when they've been out too long and tells you when it's time for the next tray.\n\nONE-TAP WEAR TIMER\n• Big \"Aligners out / Aligners in\" button\n• Daily goal ring for 22 hours (or the goal your orthodontist set)\n• Tag why you took them out: meal, drink, cleaning\n• Undo a mistaken tap\n\nLOCK SCREEN TIMER\n• A live timer on your Lock Screen and Dynamic Island while your aligners are out\n• Add the \"In / Out\" button to your Lock Screen\n\nREMINDERS\n• \"Your aligners are still out\" after 15, 30, 45 or 60 minutes\n• Tray change day reminder at the time you choose\n• Nightly reminder for retainer wear\n\nTRAY TRACKER\n• Tray 9 of 24, day 4 of 7, next switch date\n• Estimated finish of your treatment\n\nPROGRESS\n• Daily wear chart, 7-day average and streak\n• Smile photo diary at every tray change\n• Before and now photo comparison (Pro)\n• PDF report to show your orthodontist (Pro)\n\nRETAINER MODE\nAfter treatment, switch to retainer mode and track nightly wear.\n\nPRIVATE BY DESIGN\nNo account. Your data and photos stay on your phone.\n\nSMILO PRO\nNo ads, unlimited PDF reports, photo comparison, 30-day chart, Night and Cherry themes. Monthly, yearly or one-time lifetime.\n\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel them in your App Store account settings.\n\nSmilo is not a medical device. Always follow your orthodontist's advice.\n\nSupport: gizem_kiraz35@hotmail.com\nTerms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "privacyPolicyUrl": "https://gizra35.github.io/foodlens-legal/smilo-gizlilik.html",
+  "supportUrl": "https://gizra35.github.io",
+  "marketingUrl": "https://gizra35.github.io",
+  "copyright": "2026 Gizem Kiraz Kaya",
+  "primaryCategory": "HEALTH_AND_FITNESS",
+  "secondaryCategory": "LIFESTYLE",
+  "territories": [],
+  "review": {
+    "contactFirstName": "Gizem",
+    "contactLastName": "Kiraz Kaya",
+    "contactEmail": "gizem_kiraz35@hotmail.com",
+    "demoAccountRequired": false,
+    "notes": "1. Purpose and audience\nSmilo helps people who wear clear aligners or a retainer log how long they wear them each day. Orthodontists usually ask for 20-22 hours a day, and most people lose track. The app is for teens and adults in orthodontic treatment and after it.\n\n2. How to use the main features\nNo login is needed.\n- On first launch tap Get started, choose Clear aligners, set your trays and tap \"Turn on reminders and start\".\n- On the Today tab tap \"Aligners out\" to start the out timer and \"Aligners in\" to stop it. While aligners are out, a Live Activity shows the timer on the Lock Screen.\n- Mark a tray change from the tray card when the day comes.\n- History shows daily wear time; Photos keeps smile photos; Settings has reminders, themes and Pro.\n- The Lock Screen widget \"In / Out\" opens the app and logs the change.\n\n3. External services\nApple StoreKit for purchases and Google AdMob for non-personalized ads in the free version. There is no server; all data stays on the device.\n\n4. Regional differences\nThe features are the same everywhere. Interface languages: English, Turkish, German, Spanish, French, Portuguese.\n\n5. Regulated industry\nSmilo is not a medical device and makes no medical claims. It is a self-logging tool and tells users to follow their orthodontist.\n\n6. In-App Purchases\nSmilo Pro removes ads and unlocks unlimited PDF reports, photo comparison, the 30-day chart and two extra themes. It is offered monthly, yearly or as a one-time lifetime purchase. Open Settings in the app and tap Smilo Pro."
+  }
+}

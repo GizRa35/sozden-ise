@@ -1,0 +1,30 @@
+# Mağaza görsellerini web derlemesinden üretir; sonuç sonuc-smilo-gorsel dalına konur.
+name: Smilo mağaza görselleri
+
+on:
+  push:
+    branches: ['smilo-gorsel']
+
+permissions:
+  contents: write
+
+jobs:
+  gorsel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Web derlemesi (örnek veriyle)
+        env: { EXPO_PUBLIC_DENEME: '1', CI: '1' }
+        run: npx expo export --platform web --output-dir /tmp/web 2>&1 | tail -5
+      - run: pip install playwright
+      - name: Görseller
+        run: python3 scripts/gorseller.py 2>&1 | tee gorsel.log
+      - name: Sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p shots && cp -r store/screenshots shots/ 2>/dev/null; cp store/review-premium.png shots/ 2>/dev/null; bash scripts/sonuc-gonder.sh smilo-gorsel "${{ job.status }}"
