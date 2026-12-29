@@ -14,8 +14,8 @@ export function runTour(fn: { tab: (t: Tab) => void; pay: (v: boolean) => void }
   for (let d = 0; d <= 12; d++) {
     const base = start + d * DAY;
     // Günde 3-5 çıkarma: kahvaltı, öğle, akşam yemeği, bazen kahve
-    const outs: [number, number][] = [[8 * 60, 22 + (d % 3) * 4], [13 * 60, 34 + (d % 4) * 6], [19 * 60 + 30, 40 + (d % 5) * 5]];
-    if (d % 2) outs.push([16 * 60 + 10, 12]);
+    const outs: [number, number][] = [[8 * 60, 18 + (d % 3) * 3], [13 * 60, 25 + (d % 4) * 3], [19 * 60 + 30, 30 + (d % 5) * 3]];
+    if (d % 2) outs.push([16 * 60 + 10, 10]);
     if (d === 4) outs.push([21 * 60, 95]); // bir gün hedef kaçmış
     outs.sort((a, b) => a[0] - b[0]);
     outs.forEach(([m, len], i) => {
