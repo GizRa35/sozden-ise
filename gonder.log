@@ -1,0 +1,68 @@
+Yapı 3: henüz görünmüyor
+Yapı 3: henüz görünmüyor
+Yapı 3: henüz görünmüyor
+Yapı 3: VALID
+Sürüm: 1.0 PREPARE_FOR_SUBMISSION
+Yapı bağlandı
+Boş yaş soruları: kidsAgeBand, gracRatingClassificationNumber, developerAgeRatingInfoUrl
+Abonelik smilo_aylik READY_TO_SUBMIT
+Abonelik sıraya smilo_aylik: HATA Error: POST /subscriptionSubmissions -> 409: {
+  "errors" : [ {
+    "id" : "5a705ac7-0e16-46a7-a17d-2e8d612eb17a",
+    "status" : "409",
+    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
+    "title" : "This subscription is not in a valid state.",
+    "detail" : "This subscription cannot be reviewed, please check associated errors.",
+    "meta" : {
+      "associatedErrors" : {
+        "/v1/subscriptions/6853595822" : [ {
+          "id" : "f1d78eda-71d7-453f-b2ef-77d61b7db9ff",
+          "status" : "409",
+          "code" : "STATE_ERROR.FIRST_SUBSCRIPTION_MUST_BE_SUBMITTED_ON_VERSION",
+          "title" : "The first subscription for an app must be submitted for review at the same time that you submit an app version."
+        } ]
+      }
+    }
+  } ]
+}
+Abonelik smilo_yillik READY_TO_SUBMIT
+Abonelik sıraya smilo_yillik: HATA Error: POST /subscriptionSubmissions -> 409: {
+  "errors" : [ {
+    "id" : "56412f23-4f42-4d32-b770-0b2c7c391c18",
+    "status" : "409",
+    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
+    "title" : "This subscription is not in a valid state.",
+    "detail" : "This subscription cannot be reviewed, please check associated errors.",
+    "meta" : {
+      "associatedErrors" : {
+        "/v1/subscriptions/6853594403" : [ {
+          "id" : "deccf94c-3c08-41cd-bb01-22ef4b1d6c4f",
+          "status" : "409",
+          "code" : "STATE_ERROR.FIRST_SUBSCRIPTION_MUST_BE_SUBMITTED_ON_VERSION",
+          "title" : "The first subscription for an app must be submitted for review at the same time that you submit an app version."
+        } ]
+      }
+    }
+  } ]
+}
+Ürün smilo_omur READY_TO_SUBMIT
+Ürün sıraya smilo_omur: HATA Error: POST /inAppPurchaseSubmissions -> 409: {
+  "errors" : [ {
+    "id" : "4a106c7f-dfa3-4643-a329-1a8e2ffe386d",
+    "status" : "409",
+    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
+    "title" : "This in-app purchase is not in a valid state.",
+    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
+    "meta" : {
+      "associatedErrors" : {
+        "/v2/inAppPurchases/6853597103" : [ {
+          "id" : "67bd37e5-8ef6-446e-9eae-89e649da554d",
+          "status" : "409",
+          "code" : "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
+          "title" : "The first Non-Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
+        } ]
+      }
+    }
+  } ]
+}
+Gönderim yapılmadı (SUBMIT yok).
