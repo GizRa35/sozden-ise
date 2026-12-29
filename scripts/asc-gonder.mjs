@@ -32,6 +32,7 @@ async function api(method, path, data) {
   if (!r.ok) throw new Error(`${method} ${path} -> ${r.status}: ${t.slice(0, 2500)}`);
   return t ? JSON.parse(t) : {};
 }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dene = async (ad, f) => { try { await f(); } catch (e) { console.log(`${ad}: HATA ${String(e).slice(0, 900)}`); } };
 
 let build = null;
