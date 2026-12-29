@@ -1,0 +1,76 @@
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'ExpoWidgetsTarget' from project 'Smilo')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'Smilo' from project 'Smilo')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: No profiles for 'com.gizra35.smilo.widgets' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.smilo.widgets'. (in target 'ExpoWidgetsTarget' from project 'Smilo')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: No profiles for 'com.gizra35.smilo' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.smilo'. (in target 'Smilo' from project 'Smilo')
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: ee8d8f2d3321041ecad95aab387f11f5
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/Smilo-fvpetgvwxtrbhqcrvdgfojtyivfm/Build/Intermediates.noindex/ArchiveIntermediates/Smilo/IntermediateBuildFilesPath/XCBuildData/ee8d8f2d3321041ecad95aab387f11f5.xcbuilddata
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'Smilo' from project 'Smilo')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: No profiles for 'com.gizra35.smilo' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.smilo'. (in target 'Smilo' from project 'Smilo')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Smilo' from project 'Smilo')
+note: Run script build phase 'Bundle React Native code and images' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Smilo' from project 'Smilo')
+note: Run script build phase '[CP-User] [RNGoogleMobileAds] Configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Smilo' from project 'Smilo')
+note: Run script build phase '[CP-User] Generate app.config for prebuilt Constants.manifest' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'EXConstants' from project 'Pods')
+note: Run script build phase '[CP-User] Build ExpoWidgets Bundle' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoWidgets' from project 'Pods')
+note: Run script build phase '[CP-User] Prepare ExpoWidgets Resources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoWidgets' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoFileSystem XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoFileSystem' from project 'Pods')
+note: Run script build phase '[CP-User] [RNDeps] Replace React Native Dependencies for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ReactNativeDependencies' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoFont XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoFont' from project 'Pods')
+note: Run script build phase '[CP-User] [RN]Check FBReactNativeSpec' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-RCTFBReactNativeSpec' from project 'Pods')
+note: Run script build phase '[CP-User] [RNCore] Replace React Native Core for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-Core-prebuilt' from project 'Pods')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: Choose a certificate to revoke. Your account has reached the maximum number of certificates. To create a new one, you must choose a certificate to revoke. (in target 'ExpoWidgetsTarget' from project 'Smilo')
+/Users/runner/work/sozden-ise/sozden-ise/ios/Smilo.xcodeproj: error: No profiles for 'com.gizra35.smilo.widgets' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.gizra35.smilo.widgets'. (in target 'ExpoWidgetsTarget' from project 'Smilo')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoModulesWorklets XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesWorklets' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoModulesCore XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesCore' from project 'Pods')
+note: Run script build phase '[CP-User] Build ExpoModulesJSI xcframework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesJSI' from project 'Pods')
+note: Run script build phase '[CP-User] [Expo] Switch ExpoPrint XCFramework for build configuration' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoPrint' from project 'Pods')
+note: Run script build phase '[CP-User] [Hermes] Replace Hermes for the right configuration, if needed' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'hermes-engine' from project 'Pods')
+** ARCHIVE FAILED **
+
+
+The following build commands failed:
+	Archiving workspace Smilo with scheme Smilo
+(1 failure)
+--- geçici imza ile tekrar
+== Smilo.app
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>
+== ExpoWidgetsTarget.appex
+2026-12-29 11:48:43.741 xcodebuild[28841:78755] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/Smilo_2026-12-29_11-48-43.735.xcdistributionlogs".
+2026-12-29 11:49:21.646 xcodebuild[28841:78755] Starting upload
+2026-12-29 11:49:24.035 xcodebuild[28841:80453] Progress 0%: Making copy of ‘Smilo.ipa’…
+2026-12-29 11:49:24.037 xcodebuild[28841:80453] Progress 0%: Making copy of ‘Smilo.ipa’…
+2026-12-29 11:49:24.046 xcodebuild[28841:80453] Progress 0%: Preparing to upload ‘Smilo.ipa’…
+2026-12-29 11:50:18.428 xcodebuild[28841:80453] Progress 0%: Analyzing package…
+2026-12-29 11:50:22.264 xcodebuild[28841:80443] Progress 0%: Sending analysis to App Store Connect…
+2026-12-29 11:50:24.916 xcodebuild[28841:80443] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-29 11:50:26.257 xcodebuild[28841:80443] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-29 11:50:44.090 xcodebuild[28841:80443] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-29 11:50:46.840 xcodebuild[28841:80443] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-29 11:50:48.203 xcodebuild[28841:80443] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-29 11:51:09.190 xcodebuild[28841:80443] Progress 0%: Requesting upload instructions from App Store Connect…
+2026-12-29 11:51:11.120 xcodebuild[28841:80443] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-29 11:51:11.135 xcodebuild[28841:80443] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-29 11:51:11.136 xcodebuild[28841:80443] Progress 0%: Uploading to App Store Connect…
+2026-12-29 11:51:11.176 xcodebuild[28841:80443] Progress 0%: Uploading to App Store Connect…
+2026-12-29 11:51:11.179 xcodebuild[28841:80443] Progress 0%: Uploading to App Store Connect…
+2026-12-29 11:51:11.879 xcodebuild[28841:80443] Progress 70%: Uploading to App Store Connect…
+2026-12-29 11:51:11.883 xcodebuild[28841:80443] Progress 70%: Uploading to App Store Connect…
+2026-12-29 11:51:12.436 xcodebuild[28841:80443] Progress 70%: Completing upload…
+2026-12-29 11:51:13.637 xcodebuild[28841:80443] Progress 70%: Waiting for package to begin processing…
+2026-12-29 11:51:14.835 xcodebuild[28841:80443] Progress 70%: Uploaded package is processing.
+2026-12-29 11:51:14.846 xcodebuild[28841:80443] Progress 70%: Upload succeeded.
+warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the React.framework with the UUIDs [750954ED-F27D-34E1-ABFF-67B10949D730]. Ensure that the archive's dSYM folder includes a DWARF file for React.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the ReactNativeDependencies.framework with the UUIDs [76EBC8B2-984D-359D-B460-618AC9BC41C0]. Ensure that the archive's dSYM folder includes a DWARF file for ReactNativeDependencies.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the hermesvm.framework with the UUIDs [4FFF22FD-64C1-3133-AF6A-FB74C1DFFF6F]. Ensure that the archive's dSYM folder includes a DWARF file for hermesvm.framework with the expected UUIDs.
+
+Uploaded Smilo
+** EXPORT SUCCEEDED **
+
