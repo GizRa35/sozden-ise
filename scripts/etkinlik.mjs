@@ -76,7 +76,7 @@ async function upload(locId, type, file) {
     const r = await fetch(op.url, { method: op.method, headers, body: buf.subarray(op.offset, op.offset + op.length) });
     if (!r.ok) throw new Error(`yükleme ${r.status}`);
   }
-  await api('PATCH', `/appEventScreenshots/${made.data.id}`, { data: { type: 'appEventScreenshots', id: made.data.id, attributes: { uploaded: true, sourceFileChecksum: md5(buf) } } });
+  await api('PATCH', `/appEventScreenshots/${made.data.id}`, { data: { type: 'appEventScreenshots', id: made.data.id, attributes: { uploaded: true } } });
 }
 
 const summary = [];
@@ -108,7 +108,17 @@ for (const ev of EVENTS) {
       if (l) await api('PATCH', `/appEventLocalizations/${l.id}`, { data: { type: 'appEventLocalizations', id: l.id, attributes: { name, shortDescription, longDescription } } });
       else l = (await api('POST', '/appEventLocalizations', { data: { type: 'appEventLocalizations', attributes: { locale, name, shortDescription, longDescription }, relationships: { appEvent: { data: { type: 'appEvents', id: e.id } } } } })).data;
       const shots = (await api('GET', `/appEventLocalizations/${l.id}/appEventScreenshots`)).data;
-      const have = new Set(shots.map((s) => s.attributes.appEventAssetType));
+      const have = new Set();
+      for (const s of shots) {
+        const st = s.attributes.assetDeliveryState?.state;
+        console.log(`  ${locale} görsel ${s.attributes.appEventAssetType}: ${st}`);
+        if (st === 'AWAITING_UPLOAD') {
+          try { await api('PATCH', `/appEventScreenshots/${s.id}`, { data: { type: 'appEventScreenshots', id: s.id, attributes: { uploaded: true } } }); have.add(s.attributes.appEventAssetType); continue; }
+          catch (err) { console.log('   tamamlanamadı, silinip yeniden yüklenecek'); await api('DELETE', `/appEventScreenshots/${s.id}`); continue; }
+        }
+        if (st === 'FAILED') { await api('DELETE', `/appEventScreenshots/${s.id}`); continue; }
+        have.add(s.attributes.appEventAssetType);
+      }
       if (!have.has('EVENT_CARD')) await upload(l.id, 'EVENT_CARD', `etkinlik/${ev.kod}-kart.png`);
       if (!have.has('EVENT_DETAILS_PAGE')) await upload(l.id, 'EVENT_DETAILS_PAGE', `etkinlik/${ev.kod}-detay.png`);
       console.log(`  ${locale}: metin ve görseller tamam`);
