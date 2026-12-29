@@ -1,0 +1,54 @@
+##### metadata
+Sürüm: 1.0 PREPARE_FOR_SUBMISSION
+Yaş alanları: {"advertising":null,"alcoholTobaccoOrDrugUseOrReferences":null,"contests":null,"datingAndRelationships":null,"gambling":null,"gamblingSimulated":null,"gunsOrOtherWeapons":null,"healthOrWellnessTopics":null,"kidsAgeBand":null,"lootBox":null,"medicalOrTreatmentInformation":null,"messagingAndChat":null,"parentalControls":null,"profanityOrCrudeHumor":null,"ageAssurance":null,"sexualContentGraphicAndNudity":null,"sexualContentOrNudity":null,"sharedLocation":null,"socialMedia":null,"socialMediaAgeRestricted":null,"horrorOrFearThemes":null,"matureOrSuggestiveThemes":null,"unrestrictedWebAccess":null,"userGeneratedContent":null,"violenceCartoonOrFantasy":null,"violenceRealisticProlongedGraphicOrSadistic":null,"violenceRealistic":null,"ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ tr · Ad, alt başlık, gizlilik adresi — Smilo: Şeffaf Plak Takibi · Retainer Süresi ve Hatırlatma
+✅ en-US · Ad, alt başlık, gizlilik adresi — Smilo: Aligner & Retainer Log · Wear Timer & Tray Reminder
+✅ de-DE · Ad, alt başlık, gizlilik adresi — Smilo: Zahnschiene & Aligner · Tragezeit-Timer und Retainer
+✅ es-ES · Ad, alt başlık, gizlilik adresi — Smilo: Alineadores y Retenedor · Tiempo de uso y recordatorios
+✅ fr-FR · Ad, alt başlık, gizlilik adresi — Smilo: Gouttières Aligneurs · Suivi du port et contention
+✅ pt-BR · Ad, alt başlık, gizlilik adresi — Smilo: Alinhadores e Contenção · Tempo de uso e lembretes
+✅ Kategoriler — HEALTH_AND_FITNESS / LIFESTYLE
+✅ tr · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1726 karakter, anahtar kelime 94/100
+✅ en-US · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1751 karakter, anahtar kelime 99/100
+✅ de-DE · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1301 karakter, anahtar kelime 95/100
+✅ es-ES · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1309 karakter, anahtar kelime 99/100
+✅ fr-FR · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1397 karakter, anahtar kelime 96/100
+✅ pt-BR · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 1271 karakter, anahtar kelime 89/100
+✅ Telif hakkı — 2026 Gizem Kiraz Kaya
+✅ Yaş derecelendirmesi — şiddet/yetişkin içerik yok · reklam: var
+✅ Fiyat: Ücretsiz — 0 ₺
+✅ Satış ülkeleri — varsayılan (tüm ülkeler) — değiştirilmedi
+❌ İnceleme ekibi bilgileri — Telefon numarası eksik — store/appstore-tr.json içine review.contactPhone eklenmeli (ör. +90 5xx xxx xx xx)
+##### extras
+
+===== ÖZET =====
+✅ Mağaza görselleri (tr, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (en-US, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (de-DE, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (es-ES, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (fr-FR, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Mağaza görselleri (pt-BR, iPhone 6.7"/6.9") — 3 görsel yüklendi
+✅ Abonelik grubu (Smilo Pro) — oluşturuldu
+✅ Abonelik smilo_yillik — oluşturuldu
+✅ smilo_yillik: Türkçe/İngilizce ad
+✅ smilo_yillik: satış ülkeleri — 175 ülke
+✅ smilo_yillik: fiyatlar — ABD 19.99 $, Türkiye 399.99 TL, toplam 175 ülke
+✅ smilo_yillik: inceleme görseli
+✅ Abonelik smilo_aylik — oluşturuldu
+✅ smilo_aylik: Türkçe/İngilizce ad
+✅ smilo_aylik: satış ülkeleri — 175 ülke
+✅ smilo_aylik: fiyatlar — ABD 2.99 $, Türkiye 59.99 TL, toplam 175 ülke
+✅ smilo_aylik: inceleme görseli
+✅ Ömür boyu ürün (smilo_omur) — hazır
+smilo_aylik ONE_MONTH READY_TO_SUBMIT
+smilo_yillik ONE_YEAR READY_TO_SUBMIT
+##### fixes
+Yaş alanları: {"advertising":true,"alcoholTobaccoOrDrugUseOrReferences":"NONE","contests":"NONE","datingAndRelationships":null,"gambling":false,"gamblingSimulated":"NONE","gunsOrOtherWeapons":"NONE","healthOrWellnessTopics":false,"kidsAgeBand":null,"lootBox":false,"medicalOrTreatmentInformation":"NONE","messagingAndChat":false,"parentalControls":false,"profanityOrCrudeHumor":"NONE","ageAssurance":false,"sexualContentGraphicAndNudity":"NONE","sexualContentOrNudity":"NONE","sharedLocation":null,"socialMedia":false,"socialMediaAgeRestricted":null,"horrorOrFearThemes":"NONE","matureOrSuggestiveThemes":"NONE","unrestrictedWebAccess":false,"userGeneratedContent":false,"violenceCartoonOrFantasy":"NONE","violenceRealisticProlongedGraphicOrSadistic":"NONE","violenceRealistic":"NONE","ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ İçerik hakları: üçüncü taraf içerik yok
+✅ Yaş derecesi: boş kalan sorular — dolduruldu: datingAndRelationships, sharedLocation, socialMediaAgeRestricted
+✅ Satış ülkeleri: Çin anakarası hariç hepsi — 174 ülke açık, Çin kapalı
+✅ Premium ürününün durumu — smilo_omur: READY_TO_SUBMIT
